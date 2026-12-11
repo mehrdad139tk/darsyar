@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="درس‌یار؛ محیط فارسی مطالعه، جزوه، تمرین و آزمون برای دانش‌آموزان">
+<title>درس‌یار | یادگیری ساده‌تر</title>
+<style>
+:root{--ink:#17243a;--muted:#66758b;--brand:#2563eb;--brand2:#0f766e;--paper:#f5f8fc;--line:#e4eaf2;--white:#fff;--soft:#eaf1ff}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.9}
+header{background:linear-gradient(120deg,#102a56,#2563eb);color:#fff;padding:22px max(5vw,18px) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:27px;font-weight:800}.logo span{color:#a7f3d0}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:10px;background:#ffffff1c;font-size:14px}
+.hero{max-width:1000px;margin:25px auto 0}.hero h1{font-size:clamp(25px,4vw,40px);margin:0 0 8px}.hero p{margin:0;color:#e5edff}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:20px}
+input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:11px 13px;background:#fff;color:var(--ink)}
+button{cursor:pointer;background:var(--brand);color:#fff;border:0;font-weight:700}button.secondary{background:#e8eef9;color:#1c3764}button.green{background:var(--brand2)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-title h2{margin:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 18px #18345b0a}
+.card h3{margin:4px 0 7px;font-size:18px}.tag{display:inline-block;background:var(--soft);color:#2451a6;border-radius:20px;padding:2px 10px;font-size:12px}
+.card p{color:var(--muted);font-size:14px;margin:6px 0 12px}.card button{width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px;text-align:center}.stat b{display:block;font-size:22px;color:var(--brand)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin:18px 0}.hidden{display:none!important}
+.reader h2{margin-top:0}.reader h3{color:#1d4ed8}.reader .body{font-size:16px}.reader li{margin:5px 0}
+.quiz-q{padding:12px 0;border-bottom:1px solid var(--line)}.quiz-q label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.notice{background:#fff7df;border:1px solid #f4df9b;border-radius:12px;padding:12px 15px;color:#70510b;font-size:13px;margin:16px 0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}}
+@media(max-width:520px){.grid,.stats,.tools{grid-template-columns:1fr}.hero{margin-top:18px}nav a{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">📘 درس<span>یار</span></div><nav><a href="#lessons">درس‌ها</a><a href="#practice">تمرین</a><a href="#exam">آزمون</a><a href="#about">درباره</a></nav></div>
+ <div class="hero"><h1>یادگیری ساده‌تر، قدم‌به‌قدم</h1><p>جزوه‌های کوتاه، مرور نکته‌ها و تمرین‌های آموزشی در یک محیط فارسی و ساده.</p></div>
+</header>
+<main>
+ <div class="stats"><div class="stat"><b id="lessonCount">۱۲</b>محتوای آموزشی نمونه</div><div class="stat"><b>۳</b>مقطع تحصیلی</div><div class="stat"><b>۲۴/۷</b>دسترسی به مطالعه</div></div>
+ <div class="notice">محتواهای این نسخه، نمونه‌های آموزشی تألیفی هستند و جایگزین کتاب درسی یا برنامه رسمی مدرسه نیستند. مطالب هر پایه و فصل باید به‌تدریج تکمیل و بازبینی شوند.</div>
+ <section id="lessons">
+  <div class="section-title"><h2>کتابخانه درس‌ها</h2><span class="tag">مطالعه داخل سایت</span></div>
+  <div class="tools"><input id="search" placeholder="جست‌وجوی درس، موضوع یا پایه..." aria-label="جست‌وجو"><select id="grade"><option value="">همه پایه‌ها</option><option>ابتدایی</option><option>متوسطه اول</option><option>متوسطه دوم</option></select><select id="subject"><option value="">همه درس‌ها</option><option>علوم</option><option>ریاضی</option><option>فارسی</option><option>مطالعات اجتماعی</option><option>زیست‌شناسی</option><option>فیزیک</option><option>شیمی</option></select></div>
+  <div class="grid" id="lessonGrid"></div>
+ </section>
+ <section id="reader" class="panel reader hidden" aria-live="polite"><div class="section-title"><h2 id="readerTitle">مطالعه درس</h2><button class="secondary" onclick="closeReader()">بستن</button></div><div id="readerBody" class="body"></div></section>
+ <section id="practice">
+  <div class="section-title"><h2>تمرین کوتاه</h2><span class="tag">خودآزمایی</span></div>
+  <div class="panel"><p>برای مرور آموخته‌ها، به پرسش زیر پاسخ بده:</p><h3>کدام گزینه برای یادگیری بهتر مناسب‌تر است؟</h3><div id="practiceOptions"><label><input type="radio" name="p" value="0"> فقط یک‌بار خواندن بدون مرور</label><br><label><input type="radio" name="p" value="1"> مطالعه همراه با تمرین و مرور فاصله‌دار</label><br><label><input type="radio" name="p" value="2"> حفظ کردن بدون فهمیدن</label></div><button onclick="checkPractice()">بررسی پاسخ</button><p id="practiceResult" aria-live="polite"></p></div>
+ </section>
+ <section id="exam">
+  <div class="section-title"><h2>آزمون نمونه درس‌یار</h2><span class="tag">۳ پرسش</span></div>
+  <div class="panel" id="examBox">
+   <div class="quiz-q"><b>۱) حاصل ۷ × ۸ کدام است؟</b><label><input type="radio" name="q1" value="54"> ۵۴</label><label><input type="radio" name="q1" value="56"> ۵۶</label><label><input type="radio" name="q1" value="64"> ۶۴</label></div>
+   <div class="quiz-q"><b>۲) کدام بخش گیاه بیشتر آب را جذب می‌کند؟</b><label><input type="radio" name="q2" value="leaf"> برگ</label><label><input type="radio" name="q2" value="root"> ریشه</label><label><input type="radio" name="q2" value="flower"> گل</label></div>
+   <div class="quiz-q"><b>۳) نشانه پایان جمله خبری در فارسی چیست؟</b><label><input type="radio" name="q3" value="comma"> ویرگول</label><label><input type="radio" name="q3" value="question"> علامت سؤال</label><label><input type="radio" name="q3" value="dot"> نقطه</label></div>
+   <button onclick="gradeExam()">ثبت پاسخ‌ها و دیدن نتیجه</button><p id="examResult" aria-live="polite"></p>
+  </div>
+ </section>
+ <section id="about" class="panel"><h2>درباره درس‌یار</h2><p>درس‌یار یک وب‌سایت آموزشی فارسی برای دسترسی آسان به جزوه‌ها، مرور درس‌ها و تمرین است. این نسخه روی موبایل و رایانه قابل استفاده است و برای مطالعه، نیازی به خروج از سایت نیست.</p><p>برای افزودن درس‌های تازه، محتوای هر درس باید در فایل سایت اضافه و سپس در GitHub بارگذاری شود.</p></section>
+</main>
+<footer>© درس‌یار — یادگیری با تمرین و پشتکار</footer>
+<script>
+const lessons=[
+{g:"ابتدایی",s:"علوم",t:"نیرو و حرکت",d:"آشنایی با اثر نیروها بر حرکت و شکل اجسام",body:`<h3>نیرو چیست؟</h3><p>نیرو می‌تواند باعث شروع حرکت، توقف، تغییر سرعت یا تغییر جهت حرکت یک جسم شود. هل دادن و کشیدن نمونه‌هایی از وارد کردن نیرو هستند.</p><h3>اثرهای نیرو</h3><ul><li>به حرکت درآوردن جسم ساکن</li><li>کند یا متوقف کردن جسم متحرک</li><li>تغییر جهت حرکت</li><li>تغییر شکل بعضی اجسام</li></ul><h3>برای یادآوری</h3><p>نیرو همیشه به شکل هل دادن یا کشیدن دیده می‌شود؛ اثر آن را می‌توان در تغییر حرکت یا شکل جسم مشاهده کرد.</p>`},
+{g:"ابتدایی",s:"ریاضی",t:"کسرها",d:"صورت، مخرج و مفهوم قسمت‌های مساوی",body:`<h3>کسر یعنی چه؟</h3><p>وقتی یک واحد را به قسمت‌های مساوی تقسیم کنیم و چند قسمت را در نظر بگیریم، می‌توانیم آن را با کسر نشان دهیم.</p><p>در کسر ۳/۴، عدد ۳ صورت و عدد ۴ مخرج است. مخرج تعداد قسمت‌های مساوی و صورت تعداد قسمت‌های انتخاب‌شده را نشان می‌دهد.</p><h3>نکته</h3><p>برای مقایسه کسرهایی با مخرج برابر، کسری بزرگ‌تر است که صورت بزرگ‌تری داشته باشد.</p>`},
+{g:"ابتدایی",s:"فارسی",t:"درک مطلب",d:"خواندن دقیق متن و پیدا کردن پیام اصلی",body:`<h3>چگونه متن را بهتر بفهمیم؟</h3><ol><li>عنوان را بخوان و درباره موضوع حدس بزن.</li><li>متن را با دقت و بدون عجله بخوان.</li><li>واژه‌های ناآشنا را مشخص کن.</li><li>پس از خواندن، پیام اصلی را در یک یا دو جمله بنویس.</li></ol><p>در پاسخ به پرسش‌های درک مطلب، بهتر است به اطلاعات خود متن تکیه کنیم.</p>`},
+{g:"ابتدایی",s:"مطالعات اجتماعی",t:"همکاری در جامعه",d:"چرا همکاری و رعایت قانون مهم است؟",body:`<h3>همکاری</h3><p>همکاری یعنی افراد برای رسیدن به هدفی مشترک، توانایی‌ها و مسئولیت‌های خود را کنار هم قرار دهند.</p><h3>قانون</h3><p>قانون‌ها به نظم، امنیت و رعایت حقوق دیگران کمک می‌کنند. رعایت نوبت و مراقبت از فضای عمومی نمونه‌هایی از رفتار مسئولانه‌اند.</p>`},
+{g:"متوسطه اول",s:"علوم",t:"سلول و جانداران",d:"سلول به‌عنوان واحد بنیادی ساختار جانداران",body:`<h3>سلول</h3><p>سلول واحد بنیادی ساختار و عملکرد جانداران است. برخی جانداران تک‌سلولی و برخی پرسلولی هستند.</p><h3>بخش‌های مهم سلول</h3><ul><li>غشای سلولی: مرز سلول و تنظیم ورود و خروج مواد</li><li>سیتوپلاسم: محیطی که بسیاری از فعالیت‌های سلول در آن انجام می‌شود</li><li>هسته: در بسیاری از سلول‌ها محل نگهداری ماده ژنتیکی</li></ul>`},
+{g:"متوسطه اول",s:"ریاضی",t:"عددهای صحیح",d:"عددهای مثبت، منفی و صفر روی محور",body:`<h3>عدد صحیح</h3><p>عددهای صحیح شامل عددهای مثبت، عددهای منفی و صفر هستند. این عددها را می‌توان روی محور اعداد نمایش داد.</p><p>روی محور، هرچه به سمت راست برویم عدد بزرگ‌تر می‌شود. بنابراین ۲ از ۱- بزرگ‌تر است.</p><h3>جمع عددهای هم‌علامت</h3><p>قدر مطلق‌ها را جمع می‌کنیم و علامت مشترک را نگه می‌داریم؛ برای عددهای ناهم‌علامت، قدر مطلق‌ها را تفریق می‌کنیم و علامت عددی را می‌گذاریم که قدر مطلق بزرگ‌تری دارد.</p>`},
+{g:"متوسطه اول",s:"فارسی",t:"آرایه تشبیه",d:"شناخت مشبّه، مشبّه‌به و ابزار تشبیه",body:`<h3>تشبیه</h3><p>تشبیه یعنی همانند کردن چیزی به چیز دیگر به دلیل داشتن ویژگی مشترک؛ مانند «صورتش مثل ماه روشن بود».</p><ul><li>مشبّه: چیزی که آن را توصیف می‌کنیم</li><li>مشبّه‌به: چیزی که مشبّه به آن مانند شده</li><li>ادات تشبیه: واژه‌هایی مانند مثل، مانند و چون</li></ul>`},
+{g:"متوسطه اول",s:"مطالعات اجتماعی",t:"آب‌وهوا و اقلیم",d:"تفاوت وضعیت روزانه هوا با الگوی بلندمدت",body:`<h3>هوا و اقلیم</h3><p>هوا وضعیت جو در زمان و مکان مشخص است؛ مانند بارانی بودن امروز. اقلیم، الگوی معمول شرایط جوی یک منطقه در دوره‌ای طولانی است.</p><p>دما، بارش، رطوبت و باد از عناصر مهم بررسی آب‌وهوا هستند.</p>`},
+{g:"متوسطه دوم",s:"زیست‌شناسی",t:"گوارش و جذب مواد",d:"مروری بر تبدیل غذا و جذب مواد مغذی",body:`<h3>گوارش</h3><p>دستگاه گوارش غذا را به مولکول‌های کوچک‌تر تبدیل می‌کند تا مواد قابل جذب و استفاده سلول‌ها شوند.</p><p>جذب بسیاری از مواد حاصل از گوارش در روده باریک انجام می‌شود. ساختار پرچین و پرزدار دیواره روده، سطح جذب را افزایش می‌دهد.</p>`},
+{g:"متوسطه دوم",s:"فیزیک",t:"حرکت یکنواخت",d:"رابطه مسافت، زمان و تندی متوسط",body:`<h3>تندی متوسط</h3><p>تندی متوسط از تقسیم کل مسافت طی‌شده بر کل زمان حرکت به دست می‌آید.</p><p>رابطه: تندی متوسط = مسافت کل ÷ زمان کل</p><p>اگر مسافت بر حسب متر و زمان بر حسب ثانیه باشد، یکای تندی متر بر ثانیه است.</p>`},
+{g:"متوسطه دوم",s:"شیمی",t:"اتم و عنصر",d:"آشنایی مقدماتی با پروتون، نوترون و الکترون",body:`<h3>ساختار اتم</h3><p>اتم از هسته و الکترون‌ها تشکیل شده است. هسته شامل پروتون‌های مثبت و نوترون‌های بدون بار است؛ الکترون بار منفی دارد.</p><p>عدد اتمی هر عنصر برابر تعداد پروتون‌های هسته آن است و نوع عنصر را مشخص می‌کند.</p>`},
+{g:"متوسطه دوم",s:"ریاضی",t:"تابع",d:"ورودی، خروجی و نمایش رابطه‌ها",body:`<h3>تابع چیست؟</h3><p>تابع رابطه‌ای است که به هر عضو دامنه دقیقاً یک عضو از مجموعه مقصد نسبت می‌دهد.</p><p>می‌توان تابع را با جدول، نمودار یا یک عبارت جبری نمایش داد. برای مثال در تابع f(x)=2x، به هر ورودی دو برابر آن نسبت داده می‌شود.</p>`}
+];
+const grid=document.getElementById('lessonGrid');
+function render(){const q=document.getElementById('search').value.trim().toLowerCase();const g=document.getElementById('grade').value;const s=document.getElementById('subject').value;const filtered=lessons.filter(x=>(!g||x.g===g)&&(!s||x.s===s)&&(!q||(x.t+x.d+x.s+x.g).toLowerCase().includes(q)));grid.innerHTML=filtered.map((x)=>`<article class="card"><span class="tag">${x.g} · ${x.s}</span><h3>${x.t}</h3><p>${x.d}</p><button onclick="openLesson('${lessons.indexOf(x)}')">مطالعه داخل سایت</button></article>`).join('')||'<p>مطلبی با این مشخصات پیدا نشد.</p>'}
+function openLesson(i){const x=lessons[Number(i)];document.getElementById('readerTitle').textContent=x.t;document.getElementById('readerBody').innerHTML=`<p><span class="tag">${x.g} · ${x.s}</span></p>${x.body}<hr><p><b>پرسش برای مرور:</b> سه نکته مهم این درس را با زبان خودت بنویس.</p>`;document.getElementById('reader').classList.remove('hidden');document.getElementById('reader').scrollIntoView({behavior:'smooth'})}
+function closeReader(){document.getElementById('reader').classList.add('hidden')}
+['search','grade','subject'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
+function checkPractice(){const a=document.querySelector('input[name="p"]:checked');document.getElementById('practiceResult').textContent=!a?'لطفاً یک گزینه انتخاب کن.':a.value==='1'?'آفرین! پاسخ درست است. تمرین و مرور به یادگیری پایدار کمک می‌کند.':'این گزینه مناسب‌ترین پاسخ نیست؛ دوباره فکر کن.'}
+function gradeExam(){const keys={q1:'56',q2:'root',q3:'dot'};let score=0,answered=0;for(const [q,k] of Object.entries(keys)){const a=document.querySelector(`input[name="${q}"]:checked`);if(a){answered++;if(a.value===k)score++}}document.getElementById('examResult').textContent=`${answered} پاسخ از ۳ پاسخ داده شد. نمره: ${score} از ۳`; }
+render();
+</script>
+</body></html>
