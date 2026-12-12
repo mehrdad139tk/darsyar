@@ -1,87 +1,288 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="درس‌یار؛ محیط فارسی مطالعه، جزوه، تمرین و آزمون برای دانش‌آموزان">
-<title>درس‌یار | یادگیری ساده‌تر</title>
+<title>درس‌یار | آموزش هوشمند</title>
 <style>
-:root{--ink:#17243a;--muted:#66758b;--brand:#2563eb;--brand2:#0f766e;--paper:#f5f8fc;--line:#e4eaf2;--white:#fff;--soft:#eaf1ff}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.9}
-header{background:linear-gradient(120deg,#102a56,#2563eb);color:#fff;padding:22px max(5vw,18px) 28px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:27px;font-weight:800}.logo span{color:#a7f3d0}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:10px;background:#ffffff1c;font-size:14px}
-.hero{max-width:1000px;margin:25px auto 0}.hero h1{font-size:clamp(25px,4vw,40px);margin:0 0 8px}.hero p{margin:0;color:#e5edff}
-main{max-width:1100px;margin:24px auto;padding:0 16px}.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:20px}
-input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:11px 13px;background:#fff;color:var(--ink)}
-button{cursor:pointer;background:var(--brand);color:#fff;border:0;font-weight:700}button.secondary{background:#e8eef9;color:#1c3764}button.green{background:var(--brand2)}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-title h2{margin:0;font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 18px #18345b0a}
-.card h3{margin:4px 0 7px;font-size:18px}.tag{display:inline-block;background:var(--soft);color:#2451a6;border-radius:20px;padding:2px 10px;font-size:12px}
-.card p{color:var(--muted);font-size:14px;margin:6px 0 12px}.card button{width:100%}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px;text-align:center}.stat b{display:block;font-size:22px;color:var(--brand)}
-.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin:18px 0}.hidden{display:none!important}
-.reader h2{margin-top:0}.reader h3{color:#1d4ed8}.reader .body{font-size:16px}.reader li{margin:5px 0}
-.quiz-q{padding:12px 0;border-bottom:1px solid var(--line)}.quiz-q label{display:block;padding:4px 0;cursor:pointer}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-.notice{background:#fff7df;border:1px solid #f4df9b;border-radius:12px;padding:12px 15px;color:#70510b;font-size:13px;margin:16px 0}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}}
-@media(max-width:520px){.grid,.stats,.tools{grid-template-columns:1fr}.hero{margin-top:18px}nav a{font-size:12px}}
+:root{--bg:#091225;--panel:#14213b;--panel2:#1b2c4c;--blue:#3978ff;--cyan:#25d9cb;--muted:#a9b8d2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{height:75px;background:#101b32;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #293b60}
+.logo{font-size:25px;font-weight:bold;color:var(--cyan)}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 75px)}
+aside{background:#101a30;padding:20px 13px}
+aside button{width:100%;display:block;text-align:right;padding:14px;border:0;border-radius:12px;background:transparent;color:white;margin:5px 0;font-size:14px;cursor:pointer}
+aside button:hover,aside button.active{background:#263e6b;color:#8eb4ff}
+main{padding:25px;max-width:1400px;width:100%;margin:auto}
+.page{display:none}.page.active{display:block}
+.hero{padding:32px;border-radius:20px;background:linear-gradient(115deg,#087eaa,#2638a1,#6428b7);margin-bottom:20px}
+.hero h1{font-size:27px}
+.muted{color:var(--muted);line-height:2}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:18px 0}
+.card{background:var(--panel);border:1px solid #2a3c60;padding:19px;border-radius:16px}
+.stat{font-size:29px;color:var(--cyan);font-weight:bold;margin-top:8px}
+.action{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:9px;cursor:pointer;margin:5px}
+.secondary{background:#30415f}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;background:#0b1730;color:white;border:1px solid #405579;border-radius:9px;font:inherit}
+.question{background:var(--panel2);padding:17px;border-radius:12px;margin:13px 0}
+.option{display:block;padding:9px}
+.option input{width:auto}
+a{color:#8eb4ff}
+.badge{color:var(--cyan);font-size:13px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:700px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;padding:7px}aside button{min-width:max-content;text-align:center}main{padding:13px}.hero h1{font-size:21px}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div class="logo">📘 درس<span>یار</span></div><nav><a href="#lessons">درس‌ها</a><a href="#practice">تمرین</a><a href="#exam">آزمون</a><a href="#about">درباره</a></nav></div>
- <div class="hero"><h1>یادگیری ساده‌تر، قدم‌به‌قدم</h1><p>جزوه‌های کوتاه، مرور نکته‌ها و تمرین‌های آموزشی در یک محیط فارسی و ساده.</p></div>
+ <div class="logo">📘 درس‌یار</div>
+ <div class="muted">یادگیری ساده‌تر، آینده روشن‌تر</div>
 </header>
+<div class="layout">
+<aside>
+ <button class="active" data-page="home">🏠 داشبورد</button>
+ <button data-page="grades">🎓 پایه‌های تحصیلی</button>
+ <button data-page="lessons">📚 درس‌ها</button>
+ <button data-page="exams">📝 آزمون‌ها</button>
+ <button data-page="notes">📂 جزوه‌ها</button>
+ <button data-page="manage">⚙️ مدیریت محتوا</button>
+ <button data-page="about">ℹ️ درباره ما</button>
+</aside>
 <main>
- <div class="stats"><div class="stat"><b id="lessonCount">۱۲</b>محتوای آموزشی نمونه</div><div class="stat"><b>۳</b>مقطع تحصیلی</div><div class="stat"><b>۲۴/۷</b>دسترسی به مطالعه</div></div>
- <div class="notice">محتواهای این نسخه، نمونه‌های آموزشی تألیفی هستند و جایگزین کتاب درسی یا برنامه رسمی مدرسه نیستند. مطالب هر پایه و فصل باید به‌تدریج تکمیل و بازبینی شوند.</div>
- <section id="lessons">
-  <div class="section-title"><h2>کتابخانه درس‌ها</h2><span class="tag">مطالعه داخل سایت</span></div>
-  <div class="tools"><input id="search" placeholder="جست‌وجوی درس، موضوع یا پایه..." aria-label="جست‌وجو"><select id="grade"><option value="">همه پایه‌ها</option><option>ابتدایی</option><option>متوسطه اول</option><option>متوسطه دوم</option></select><select id="subject"><option value="">همه درس‌ها</option><option>علوم</option><option>ریاضی</option><option>فارسی</option><option>مطالعات اجتماعی</option><option>زیست‌شناسی</option><option>فیزیک</option><option>شیمی</option></select></div>
-  <div class="grid" id="lessonGrid"></div>
- </section>
- <section id="reader" class="panel reader hidden" aria-live="polite"><div class="section-title"><h2 id="readerTitle">مطالعه درس</h2><button class="secondary" onclick="closeReader()">بستن</button></div><div id="readerBody" class="body"></div></section>
- <section id="practice">
-  <div class="section-title"><h2>تمرین کوتاه</h2><span class="tag">خودآزمایی</span></div>
-  <div class="panel"><p>برای مرور آموخته‌ها، به پرسش زیر پاسخ بده:</p><h3>کدام گزینه برای یادگیری بهتر مناسب‌تر است؟</h3><div id="practiceOptions"><label><input type="radio" name="p" value="0"> فقط یک‌بار خواندن بدون مرور</label><br><label><input type="radio" name="p" value="1"> مطالعه همراه با تمرین و مرور فاصله‌دار</label><br><label><input type="radio" name="p" value="2"> حفظ کردن بدون فهمیدن</label></div><button onclick="checkPractice()">بررسی پاسخ</button><p id="practiceResult" aria-live="polite"></p></div>
- </section>
- <section id="exam">
-  <div class="section-title"><h2>آزمون نمونه درس‌یار</h2><span class="tag">۳ پرسش</span></div>
-  <div class="panel" id="examBox">
-   <div class="quiz-q"><b>۱) حاصل ۷ × ۸ کدام است؟</b><label><input type="radio" name="q1" value="54"> ۵۴</label><label><input type="radio" name="q1" value="56"> ۵۶</label><label><input type="radio" name="q1" value="64"> ۶۴</label></div>
-   <div class="quiz-q"><b>۲) کدام بخش گیاه بیشتر آب را جذب می‌کند؟</b><label><input type="radio" name="q2" value="leaf"> برگ</label><label><input type="radio" name="q2" value="root"> ریشه</label><label><input type="radio" name="q2" value="flower"> گل</label></div>
-   <div class="quiz-q"><b>۳) نشانه پایان جمله خبری در فارسی چیست؟</b><label><input type="radio" name="q3" value="comma"> ویرگول</label><label><input type="radio" name="q3" value="question"> علامت سؤال</label><label><input type="radio" name="q3" value="dot"> نقطه</label></div>
-   <button onclick="gradeExam()">ثبت پاسخ‌ها و دیدن نتیجه</button><p id="examResult" aria-live="polite"></p>
-  </div>
- </section>
- <section id="about" class="panel"><h2>درباره درس‌یار</h2><p>درس‌یار یک وب‌سایت آموزشی فارسی برای دسترسی آسان به جزوه‌ها، مرور درس‌ها و تمرین است. این نسخه روی موبایل و رایانه قابل استفاده است و برای مطالعه، نیازی به خروج از سایت نیست.</p><p>برای افزودن درس‌های تازه، محتوای هر درس باید در فایل سایت اضافه و سپس در GitHub بارگذاری شود.</p></section>
+<section id="home" class="page active">
+ <div class="hero">
+  <h1>به درس‌یار خوش آمدی! 🌟</h1>
+  <p>درس بخوان، تمرین کن و پیشرفتت را ببین.</p>
+  <button class="action" onclick="go('grades')">شروع یادگیری ←</button>
+ </div>
+ <div class="stats">
+  <div class="card">پایه‌های تحصیلی<div class="stat">۱۲</div></div>
+  <div class="card">درس‌های ثبت‌شده<div class="stat" id="lessonStat">۱۵</div></div>
+  <div class="card">آزمون‌ها<div class="stat" id="examStat">۳</div></div>
+  <div class="card">جزوه‌های من<div class="stat" id="noteStat">۰</div></div>
+ </div>
+ <h2>دسترسی سریع</h2>
+ <div class="grid">
+  <div class="card"><h3>🎓 پایه‌های تحصیلی</h3><p class="muted">انتخاب پایه و مشاهده درس‌ها</p><button class="action" onclick="go('grades')">ورود</button></div>
+  <div class="card"><h3>📝 آزمون آنلاین</h3><p class="muted">تمرین و سنجش آموخته‌ها</p><button class="action" onclick="go('exams')">شروع آزمون</button></div>
+  <div class="card"><h3>📂 جزوه‌ها</h3><p class="muted">مشاهده منابع آموزشی</p><button class="action" onclick="go('notes')">مشاهده</button></div>
+ </div>
+</section>
+
+<section id="grades" class="page">
+ <h2>پایه‌های تحصیلی</h2>
+ <p class="muted">پایه مورد نظرت را انتخاب کن.</p>
+ <div class="grid" id="gradeGrid"></div>
+</section>
+
+<section id="lessons" class="page">
+ <h2>فهرست درس‌ها</h2>
+ <input id="lessonSearch" placeholder="جست‌وجوی نام درس..." oninput="renderLessons()">
+ <select id="gradeFilter" onchange="renderLessons()">
+  <option value="">همه پایه‌ها</option>
+ </select>
+ <div class="grid" id="lessonGrid"></div>
+</section>
+
+<section id="exams" class="page">
+ <h2>آزمون‌های آنلاین</h2>
+ <p class="muted">یک آزمون انتخاب کن و به سؤال‌ها پاسخ بده.</p>
+ <div class="grid" id="examList"></div>
+ <div id="quizArea"></div>
+</section>
+
+<section id="notes" class="page">
+ <h2>جزوه‌ها و فایل‌های آموزشی</h2>
+ <p class="muted">جزوه‌های اضافه‌شده در این مرورگر نمایش داده می‌شوند.</p>
+ <div class="grid" id="noteList"></div>
+</section>
+
+<section id="manage" class="page">
+ <h2>مدیریت محتوا</h2>
+ <div class="card">
+  <h3>افزودن درس</h3>
+  <input id="lessonName" placeholder="نام درس">
+  <select id="lessonGrade"></select>
+  <button class="action" onclick="addLesson()">ثبت درس</button>
+ </div>
+ <div class="card">
+  <h3>افزودن سؤال آزمون</h3>
+  <input id="questionText" placeholder="متن سؤال">
+  <input id="option1" placeholder="گزینه اول">
+  <input id="option2" placeholder="گزینه دوم">
+  <input id="option3" placeholder="گزینه سوم">
+  <input id="option4" placeholder="گزینه چهارم">
+  <select id="correct">
+   <option value="0">پاسخ درست: گزینه اول</option>
+   <option value="1">پاسخ درست: گزینه دوم</option>
+   <option value="2">پاسخ درست: گزینه سوم</option>
+   <option value="3">پاسخ درست: گزینه چهارم</option>
+  </select>
+  <button class="action" onclick="addQuestion()">افزودن سؤال به آزمون عمومی</button>
+ </div>
+ <div class="card">
+  <h3>افزودن جزوه PDF</h3>
+  <input id="pdfTitle" placeholder="عنوان جزوه">
+  <input id="pdfFile" type="file" accept=".pdf,application/pdf">
+  <button class="action" onclick="addPdf()">ثبت جزوه</button>
+ </div>
+</section>
+
+<section id="about" class="page">
+ <div class="card">
+  <h2>درباره درس‌یار</h2>
+  <p class="muted">درس‌یار یک محیط آموزشی فارسی برای دانش‌آموزان پایه‌های اول تا دوازدهم است.</p>
+  <p class="muted">هدف ما فراهم کردن محیطی ساده برای مطالعه، تمرین و یادگیری است.</p>
+ </div>
+</section>
 </main>
-<footer>© درس‌یار — یادگیری با تمرین و پشتکار</footer>
+</div>
+<footer>© درس‌یار | سامانه آموزش و یادگیری</footer>
+
 <script>
-const lessons=[
-{g:"ابتدایی",s:"علوم",t:"نیرو و حرکت",d:"آشنایی با اثر نیروها بر حرکت و شکل اجسام",body:`<h3>نیرو چیست؟</h3><p>نیرو می‌تواند باعث شروع حرکت، توقف، تغییر سرعت یا تغییر جهت حرکت یک جسم شود. هل دادن و کشیدن نمونه‌هایی از وارد کردن نیرو هستند.</p><h3>اثرهای نیرو</h3><ul><li>به حرکت درآوردن جسم ساکن</li><li>کند یا متوقف کردن جسم متحرک</li><li>تغییر جهت حرکت</li><li>تغییر شکل بعضی اجسام</li></ul><h3>برای یادآوری</h3><p>نیرو همیشه به شکل هل دادن یا کشیدن دیده می‌شود؛ اثر آن را می‌توان در تغییر حرکت یا شکل جسم مشاهده کرد.</p>`},
-{g:"ابتدایی",s:"ریاضی",t:"کسرها",d:"صورت، مخرج و مفهوم قسمت‌های مساوی",body:`<h3>کسر یعنی چه؟</h3><p>وقتی یک واحد را به قسمت‌های مساوی تقسیم کنیم و چند قسمت را در نظر بگیریم، می‌توانیم آن را با کسر نشان دهیم.</p><p>در کسر ۳/۴، عدد ۳ صورت و عدد ۴ مخرج است. مخرج تعداد قسمت‌های مساوی و صورت تعداد قسمت‌های انتخاب‌شده را نشان می‌دهد.</p><h3>نکته</h3><p>برای مقایسه کسرهایی با مخرج برابر، کسری بزرگ‌تر است که صورت بزرگ‌تری داشته باشد.</p>`},
-{g:"ابتدایی",s:"فارسی",t:"درک مطلب",d:"خواندن دقیق متن و پیدا کردن پیام اصلی",body:`<h3>چگونه متن را بهتر بفهمیم؟</h3><ol><li>عنوان را بخوان و درباره موضوع حدس بزن.</li><li>متن را با دقت و بدون عجله بخوان.</li><li>واژه‌های ناآشنا را مشخص کن.</li><li>پس از خواندن، پیام اصلی را در یک یا دو جمله بنویس.</li></ol><p>در پاسخ به پرسش‌های درک مطلب، بهتر است به اطلاعات خود متن تکیه کنیم.</p>`},
-{g:"ابتدایی",s:"مطالعات اجتماعی",t:"همکاری در جامعه",d:"چرا همکاری و رعایت قانون مهم است؟",body:`<h3>همکاری</h3><p>همکاری یعنی افراد برای رسیدن به هدفی مشترک، توانایی‌ها و مسئولیت‌های خود را کنار هم قرار دهند.</p><h3>قانون</h3><p>قانون‌ها به نظم، امنیت و رعایت حقوق دیگران کمک می‌کنند. رعایت نوبت و مراقبت از فضای عمومی نمونه‌هایی از رفتار مسئولانه‌اند.</p>`},
-{g:"متوسطه اول",s:"علوم",t:"سلول و جانداران",d:"سلول به‌عنوان واحد بنیادی ساختار جانداران",body:`<h3>سلول</h3><p>سلول واحد بنیادی ساختار و عملکرد جانداران است. برخی جانداران تک‌سلولی و برخی پرسلولی هستند.</p><h3>بخش‌های مهم سلول</h3><ul><li>غشای سلولی: مرز سلول و تنظیم ورود و خروج مواد</li><li>سیتوپلاسم: محیطی که بسیاری از فعالیت‌های سلول در آن انجام می‌شود</li><li>هسته: در بسیاری از سلول‌ها محل نگهداری ماده ژنتیکی</li></ul>`},
-{g:"متوسطه اول",s:"ریاضی",t:"عددهای صحیح",d:"عددهای مثبت، منفی و صفر روی محور",body:`<h3>عدد صحیح</h3><p>عددهای صحیح شامل عددهای مثبت، عددهای منفی و صفر هستند. این عددها را می‌توان روی محور اعداد نمایش داد.</p><p>روی محور، هرچه به سمت راست برویم عدد بزرگ‌تر می‌شود. بنابراین ۲ از ۱- بزرگ‌تر است.</p><h3>جمع عددهای هم‌علامت</h3><p>قدر مطلق‌ها را جمع می‌کنیم و علامت مشترک را نگه می‌داریم؛ برای عددهای ناهم‌علامت، قدر مطلق‌ها را تفریق می‌کنیم و علامت عددی را می‌گذاریم که قدر مطلق بزرگ‌تری دارد.</p>`},
-{g:"متوسطه اول",s:"فارسی",t:"آرایه تشبیه",d:"شناخت مشبّه، مشبّه‌به و ابزار تشبیه",body:`<h3>تشبیه</h3><p>تشبیه یعنی همانند کردن چیزی به چیز دیگر به دلیل داشتن ویژگی مشترک؛ مانند «صورتش مثل ماه روشن بود».</p><ul><li>مشبّه: چیزی که آن را توصیف می‌کنیم</li><li>مشبّه‌به: چیزی که مشبّه به آن مانند شده</li><li>ادات تشبیه: واژه‌هایی مانند مثل، مانند و چون</li></ul>`},
-{g:"متوسطه اول",s:"مطالعات اجتماعی",t:"آب‌وهوا و اقلیم",d:"تفاوت وضعیت روزانه هوا با الگوی بلندمدت",body:`<h3>هوا و اقلیم</h3><p>هوا وضعیت جو در زمان و مکان مشخص است؛ مانند بارانی بودن امروز. اقلیم، الگوی معمول شرایط جوی یک منطقه در دوره‌ای طولانی است.</p><p>دما، بارش، رطوبت و باد از عناصر مهم بررسی آب‌وهوا هستند.</p>`},
-{g:"متوسطه دوم",s:"زیست‌شناسی",t:"گوارش و جذب مواد",d:"مروری بر تبدیل غذا و جذب مواد مغذی",body:`<h3>گوارش</h3><p>دستگاه گوارش غذا را به مولکول‌های کوچک‌تر تبدیل می‌کند تا مواد قابل جذب و استفاده سلول‌ها شوند.</p><p>جذب بسیاری از مواد حاصل از گوارش در روده باریک انجام می‌شود. ساختار پرچین و پرزدار دیواره روده، سطح جذب را افزایش می‌دهد.</p>`},
-{g:"متوسطه دوم",s:"فیزیک",t:"حرکت یکنواخت",d:"رابطه مسافت، زمان و تندی متوسط",body:`<h3>تندی متوسط</h3><p>تندی متوسط از تقسیم کل مسافت طی‌شده بر کل زمان حرکت به دست می‌آید.</p><p>رابطه: تندی متوسط = مسافت کل ÷ زمان کل</p><p>اگر مسافت بر حسب متر و زمان بر حسب ثانیه باشد، یکای تندی متر بر ثانیه است.</p>`},
-{g:"متوسطه دوم",s:"شیمی",t:"اتم و عنصر",d:"آشنایی مقدماتی با پروتون، نوترون و الکترون",body:`<h3>ساختار اتم</h3><p>اتم از هسته و الکترون‌ها تشکیل شده است. هسته شامل پروتون‌های مثبت و نوترون‌های بدون بار است؛ الکترون بار منفی دارد.</p><p>عدد اتمی هر عنصر برابر تعداد پروتون‌های هسته آن است و نوع عنصر را مشخص می‌کند.</p>`},
-{g:"متوسطه دوم",s:"ریاضی",t:"تابع",d:"ورودی، خروجی و نمایش رابطه‌ها",body:`<h3>تابع چیست؟</h3><p>تابع رابطه‌ای است که به هر عضو دامنه دقیقاً یک عضو از مجموعه مقصد نسبت می‌دهد.</p><p>می‌توان تابع را با جدول، نمودار یا یک عبارت جبری نمایش داد. برای مثال در تابع f(x)=2x، به هر ورودی دو برابر آن نسبت داده می‌شود.</p>`}
+const defaultLessons=[
+[1,"فارسی"],[1,"ریاضی"],[1,"علوم"],
+[2,"فارسی"],[2,"ریاضی"],[2,"علوم"],
+[3,"فارسی"],[3,"ریاضی"],[3,"علوم"],
+[4,"فارسی"],[4,"ریاضی"],[4,"علوم"],
+[5,"فارسی"],[5,"ریاضی"],[5,"علوم"],
+[6,"فارسی"],[6,"ریاضی"],[6,"علوم"],
+[7,"ریاضی"],[7,"علوم"],[7,"فارسی"],
+[8,"ریاضی"],[8,"علوم"],[8,"فارسی"],
+[9,"ریاضی"],[9,"علوم"],[9,"فارسی"],
+[10,"ریاضی"],[10,"فیزیک"],[10,"شیمی"],[10,"زیست‌شناسی"],
+[11,"ریاضی"],[11,"فیزیک"],[11,"شیمی"],[11,"زیست‌شناسی"],
+[12,"ریاضی"],[12,"فیزیک"],[12,"شیمی"],[12,"زیست‌شناسی"]
+].map((x,i)=>({id:i+1,grade:x[0],name:x[1]}));
+
+const defaultQuestions=[
+{q:"کدام سیاره به سیاره سرخ معروف است؟",o:["زمین","مریخ","زهره","مشتری"],a:1},
+{q:"حاصل ۷ × ۸ چند است؟",o:["۵۴","۵۶","۶۴","۴۸"],a:1},
+{q:"آب از ترکیب کدام دو عنصر ساخته شده است؟",o:["اکسیژن و هیدروژن","کربن و آهن","نیتروژن و کربن","آهن و اکسیژن"],a:0}
 ];
-const grid=document.getElementById('lessonGrid');
-function render(){const q=document.getElementById('search').value.trim().toLowerCase();const g=document.getElementById('grade').value;const s=document.getElementById('subject').value;const filtered=lessons.filter(x=>(!g||x.g===g)&&(!s||x.s===s)&&(!q||(x.t+x.d+x.s+x.g).toLowerCase().includes(q)));grid.innerHTML=filtered.map((x)=>`<article class="card"><span class="tag">${x.g} · ${x.s}</span><h3>${x.t}</h3><p>${x.d}</p><button onclick="openLesson('${lessons.indexOf(x)}')">مطالعه داخل سایت</button></article>`).join('')||'<p>مطلبی با این مشخصات پیدا نشد.</p>'}
-function openLesson(i){const x=lessons[Number(i)];document.getElementById('readerTitle').textContent=x.t;document.getElementById('readerBody').innerHTML=`<p><span class="tag">${x.g} · ${x.s}</span></p>${x.body}<hr><p><b>پرسش برای مرور:</b> سه نکته مهم این درس را با زبان خودت بنویس.</p>`;document.getElementById('reader').classList.remove('hidden');document.getElementById('reader').scrollIntoView({behavior:'smooth'})}
-function closeReader(){document.getElementById('reader').classList.add('hidden')}
-['search','grade','subject'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
-function checkPractice(){const a=document.querySelector('input[name="p"]:checked');document.getElementById('practiceResult').textContent=!a?'لطفاً یک گزینه انتخاب کن.':a.value==='1'?'آفرین! پاسخ درست است. تمرین و مرور به یادگیری پایدار کمک می‌کند.':'این گزینه مناسب‌ترین پاسخ نیست؛ دوباره فکر کن.'}
-function gradeExam(){const keys={q1:'56',q2:'root',q3:'dot'};let score=0,answered=0;for(const [q,k] of Object.entries(keys)){const a=document.querySelector(`input[name="${q}"]:checked`);if(a){answered++;if(a.value===k)score++}}document.getElementById('examResult').textContent=`${answered} پاسخ از ۳ پاسخ داده شد. نمره: ${score} از ۳`; }
-render();
+
+let lessons=JSON.parse(localStorage.getItem("dyLessons")||"null")||defaultLessons;
+let questions=JSON.parse(localStorage.getItem("dyQuestions")||"null")||defaultQuestions;
+let notes=JSON.parse(localStorage.getItem("dyNotes")||"[]");
+let currentQuestions=[];
+let currentAnswers={};
+
+function save(){
+ localStorage.setItem("dyLessons",JSON.stringify(lessons));
+ localStorage.setItem("dyQuestions",JSON.stringify(questions));
+ localStorage.setItem("dyNotes",JSON.stringify(notes));
+}
+function go(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("aside button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ if(id==="lessons")renderLessons();
+ if(id==="notes")renderNotes();
+ if(id==="exams")renderExams();
+}
+document.querySelectorAll("aside button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+
+function buildGrades(){
+ const grid=document.getElementById("gradeGrid");
+ for(let i=1;i<=12;i++){
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<h3>🎓 پایه ${i}</h3><p class="muted">${i<=6?"ابتدایی":i<=9?"متوسطه اول":"متوسطه دوم"}</p><button class="action">مشاهده درس‌ها</button>`;
+  c.querySelector("button").onclick=()=>{document.getElementById("gradeFilter").value=i;go("lessons")};
+  grid.appendChild(c);
+ }
+}
+function buildSelects(){
+ for(let i=1;i<=12;i++){
+  document.getElementById("gradeFilter").add(new Option("پایه "+i,i));
+  document.getElementById("lessonGrade").add(new Option("پایه "+i,i));
+ }
+}
+function renderLessons(){
+ const q=document.getElementById("lessonSearch").value.trim();
+ const g=document.getElementById("gradeFilter").value;
+ const found=lessons.filter(x=>(!g||String(x.grade)===g)&&x.name.includes(q));
+ document.getElementById("lessonGrid").innerHTML=found.map(x=>`
+ <div class="card"><span class="badge">پایه ${x.grade}</span><h3>📘 ${escapeText(x.name)}</h3>
+ <p class="muted">محتوای آموزشی این درس در حال تکمیل است.</p></div>`).join("")||"<p>درسی پیدا نشد.</p>";
+ document.getElementById("lessonStat").textContent=lessons.length;
+}
+function addLesson(){
+ const name=document.getElementById("lessonName").value.trim();
+ const grade=Number(document.getElementById("lessonGrade").value);
+ if(!name)return alert("نام درس را وارد کن.");
+ lessons.push({id:Date.now(),grade,name});save();
+ document.getElementById("lessonName").value="";
+ renderLessons();alert("درس ثبت شد.");
+}
+function renderExams(){
+ document.getElementById("examList").innerHTML=`
+ <div class="card"><h3>آزمون عمومی</h3><p class="muted">${questions.length} سؤال</p><button class="action" onclick="startQuiz()">شروع آزمون</button></div>
+ <div class="card"><h3>تمرین ریاضی</h3><p class="muted">تمرین محاسباتی</p><button class="action" onclick="startMath()">شروع تمرین</button></div>`;
+ document.getElementById("examStat").textContent=2;
+}
+function startQuiz(){
+ currentQuestions=questions;currentAnswers={};showQuiz("آزمون عمومی");
+}
+function startMath(){
+ currentQuestions=[{q:"حاصل ۱۲ + ۱۵ چند است؟",o:["۲۵","۲۷","۲۹","۳۰"],a:1},
+ {q:"حاصل ۹ × ۶ چند است؟",o:["۵۴","۴۶","۵۶","۶۴"],a:0}];
+ currentAnswers={};showQuiz("تمرین ریاضی");
+}
+function showQuiz(title){
+ let html=`<div class="card"><h3>${title}</h3>`;
+ currentQuestions.forEach((q,i)=>{
+ html+=`<div class="question"><b>${i+1}. ${escapeText(q.q)}</b>`;
+ q.o.forEach((o,j)=>html+=`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${escapeText(o)}</label>`);
+ html+="</div>";
+ });
+ html+=`<button class="action" onclick="submitQuiz()">ثبت پاسخ‌ها و دیدن نتیجه</button><div id="quizResult"></div></div>`;
+ document.getElementById("quizArea").innerHTML=html;
+}
+function submitQuiz(){
+ let score=0,detail="";
+ currentQuestions.forEach((q,i)=>{
+ const selected=document.querySelector(`input[name="q${i}"]:checked`);
+ const answer=selected?Number(selected.value):-1;
+ if(answer===q.a)score++;
+ detail+=`<p>${i+1}. ${answer===q.a?"✅ درست":"❌ نادرست"} — پاسخ درست: ${escapeText(q.o[q.a])}</p>`;
+ });
+ const percent=Math.round(score/currentQuestions.length*100);
+ document.getElementById("quizResult").innerHTML=`<h3>نمره: ${score} از ${currentQuestions.length} (${percent}٪)</h3>${detail}`;
+}
+function addQuestion(){
+ const q=document.getElementById("questionText").value.trim();
+ const o=[1,2,3,4].map(i=>document.getElementById("option"+i).value.trim());
+ if(!q||o.some(x=>!x))return alert("سؤال و هر چهار گزینه را کامل کن.");
+ questions.push({q,o,a:Number(document.getElementById("correct").value)});
+ save();renderExams();alert("سؤال به آزمون عمومی اضافه شد.");
+ document.getElementById("questionText").value="";
+ [1,2,3,4].forEach(i=>document.getElementById("option"+i).value="");
+}
+function addPdf(){
+ const title=document.getElementById("pdfTitle").value.trim();
+ const file=document.getElementById("pdfFile").files[0];
+ if(!title||!file)return alert("عنوان و فایل PDF را انتخاب کن.");
+ if(file.size>700000)return alert("برای این نسخه فایل کوچک‌تر از ۷۰۰ کیلوبایت انتخاب کن.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  notes.push({title,data:reader.result});
+  try{save();renderNotes();alert("جزوه ذخیره شد.");}
+  catch(e){notes.pop();alert("فضای ذخیره مرورگر کافی نیست.");}
+ };
+ reader.readAsDataURL(file);
+}
+function renderNotes(){
+ document.getElementById("noteList").innerHTML=notes.map((n,i)=>`
+ <div class="card"><h3>📄 ${escapeText(n.title)}</h3>
+ <a href="${n.data}" target="_blank" rel="noopener">مشاهده PDF</a>
+ <button class="action secondary" onclick="deleteNote(${i})">حذف</button></div>`).join("")||"<p>هنوز جزوه‌ای ثبت نشده است.</p>";
+ document.getElementById("noteStat").textContent=notes.length;
+}
+function deleteNote(i){if(confirm("این جزوه حذف شود؟")){notes.splice(i,1);save();renderNotes()}}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+buildGrades();buildSelects();renderLessons();renderExams();renderNotes();
 </script>
-</body></html>
+</body>
+</html>
