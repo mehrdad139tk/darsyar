@@ -1,12 +1,13 @@
 /* =========================================
-   DarsYar - Main Application
-   Compatible with current index.html
+   DARSYAR - MAIN APPLICATION
+   Main navigation and application controller
 ========================================= */
 
 (function () {
     "use strict";
 
-    const App = {
+    const DarsYarApp = {
+
         currentPage: "dashboard",
 
         pages: {
@@ -55,57 +56,62 @@
         init: function () {
             this.setupNavigation();
             this.setupMobileMenu();
-            this.setupFooter();
             this.setupGrades();
             this.setupDashboard();
-            this.setupGlobalSearch();
+            this.setupFooter();
             this.initializeModules();
+            this.setupHashNavigation();
 
             this.showPage("dashboard", false);
 
-            console.info("درس‌یار با موفقیت راه‌اندازی شد.");
+            console.log("DarsYar is ready.");
         },
 
-        /* Navigation */
+        /* =====================================
+           NAVIGATION
+        ===================================== */
 
         setupNavigation: function () {
             document.addEventListener("click", (event) => {
+
                 const pageButton = event.target.closest("[data-page]");
 
                 if (pageButton) {
-                    const page = pageButton.dataset.page;
+                    const pageName = pageButton.dataset.page;
 
-                    if (this.pages[page]) {
+                    if (this.pages[pageName]) {
                         event.preventDefault();
-                        this.showPage(page);
+                        this.showPage(pageName);
                     }
+
+                    return;
                 }
 
                 const goButton = event.target.closest("[data-go]");
 
                 if (goButton) {
-                    const page = goButton.dataset.go;
+                    const pageName = goButton.dataset.go;
 
-                    if (this.pages[page]) {
+                    if (this.pages[pageName]) {
                         event.preventDefault();
-                        this.showPage(page);
+                        this.showPage(pageName);
                     }
                 }
             });
         },
 
-        showPage: function (pageName, updateAddress = true) {
+        showPage: function (pageName, updateHash = true) {
             const pageInfo = this.pages[pageName];
 
             if (!pageInfo) {
-                console.warn("صفحه پیدا نشد:", pageName);
+                console.warn("Unknown page:", pageName);
                 return;
             }
 
             const target = document.getElementById(pageInfo.id);
 
             if (!target) {
-                console.warn("بخش صفحه در HTML پیدا نشد:", pageInfo.id);
+                console.error("Page not found:", pageInfo.id);
                 return;
             }
 
@@ -114,11 +120,14 @@
 
                 if (!section) return;
 
-                const active = name === pageName;
+                const isActive = name === pageName;
 
-                section.classList.toggle("active", active);
-                section.hidden = !active;
-                section.setAttribute("aria-hidden", String(!active));
+                section.classList.toggle("active", isActive);
+                section.hidden = !isActive;
+                section.setAttribute(
+                    "aria-hidden",
+                    String(!isActive)
+                );
             });
 
             this.currentPage = pageName;
@@ -126,8 +135,13 @@
             const title = document.getElementById("pageTitle");
             const subtitle = document.getElementById("pageSubtitle");
 
-            if (title) title.textContent = pageInfo.title;
-            if (subtitle) subtitle.textContent = pageInfo.subtitle;
+            if (title) {
+                title.textContent = pageInfo.title;
+            }
+
+            if (subtitle) {
+                subtitle.textContent = pageInfo.subtitle;
+            }
 
             document.querySelectorAll("[data-page]").forEach(button => {
                 const active = button.dataset.page === pageName;
@@ -141,7 +155,7 @@
                 }
             });
 
-            if (updateAddress) {
+            if (updateHash) {
                 history.replaceState(null, "", "#" + pageName);
             }
 
@@ -159,7 +173,25 @@
             });
         },
 
-        /* Mobile menu */
+        setupHashNavigation: function () {
+            window.addEventListener("hashchange", () => {
+                const pageName = location.hash.replace("#", "");
+
+                if (this.pages[pageName]) {
+                    this.showPage(pageName, false);
+                }
+            });
+
+            const initialPage = location.hash.replace("#", "");
+
+            if (this.pages[initialPage]) {
+                this.showPage(initialPage, false);
+            }
+        },
+
+        /* =====================================
+           MOBILE MENU
+        ===================================== */
 
         setupMobileMenu: function () {
             const toggle = document.getElementById("menuToggle");
@@ -167,10 +199,15 @@
 
             if (!toggle || !sidebar) return;
 
-            toggle.addEventListener("click", () => {
-                const opened = sidebar.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", "false");
 
-                toggle.setAttribute("aria-expanded", String(opened));
+            toggle.addEventListener("click", () => {
+                const isOpen = sidebar.classList.toggle("open");
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
             });
 
             document.addEventListener("click", event => {
@@ -187,31 +224,48 @@
             const sidebar = document.getElementById("sidebar");
             const toggle = document.getElementById("menuToggle");
 
-            if (sidebar) sidebar.classList.remove("open");
+            if (sidebar) {
+                sidebar.classList.remove("open");
+            }
 
             if (toggle) {
                 toggle.setAttribute("aria-expanded", "false");
             }
         },
 
-        /* Footer */
-
-        setupFooter: function () {
-            document.querySelectorAll("[data-current-year]").forEach(item => {
-                item.textContent = new Date().getFullYear();
-            });
-        },
-
-        /* Grades */
+        /* =====================================
+           GRADES
+        ===================================== */
 
         setupGrades: function () {
-            const dashboardContainer =
-                document.getElementById("dashboardGrades");
+            const gradesModule = window.DarsYarGrades;
 
-            const allGradesContainer =
-                document.getElementById("allGrades");
+            if (
+                !gradesModule ||
+                typeof gradesModule.getAllGrades !== "function"
+            ) {
+                console.warn("Grades module not available.");
+                return;
+            }
 
-            const gradeSelects = [
+            const grades = gradesModule.getAllGrades();
+
+            if (!Array.isArray(grades)) return;
+
+            this.fillGradeSelects(grades);
+            this.renderGradeCards(
+                document.getElementById("dashboardGrades"),
+                grades
+            );
+
+            this.renderGradeCards(
+                document.getElementById("allGrades"),
+                grades
+            );
+        },
+
+        fillGradeSelects: function (grades) {
+            const selectIds = [
                 "subjectGrade",
                 "lessonGrade",
                 "examGrade",
@@ -219,33 +273,23 @@
                 "newQuestionGrade"
             ];
 
-            if (
-                !window.DarsYarGrades ||
-                typeof window.DarsYarGrades.getAllGrades !== "function"
-            ) {
-                console.warn("ماژول پایه‌ها در دسترس نیست.");
-                return;
-            }
-
-            const grades = window.DarsYarGrades.getAllGrades();
-
-            if (!Array.isArray(grades)) return;
-
-            gradeSelects.forEach(id => {
+            selectIds.forEach(id => {
                 const select = document.getElementById(id);
 
                 if (!select) return;
 
-                const firstOption = select.querySelector("option");
-                const placeholder = firstOption
-                    ? firstOption.textContent
+                const placeholder = select.querySelector("option");
+
+                const placeholderText = placeholder
+                    ? placeholder.textContent
                     : "انتخاب پایه";
 
                 select.replaceChildren();
 
                 const defaultOption = document.createElement("option");
+
                 defaultOption.value = "";
-                defaultOption.textContent = placeholder;
+                defaultOption.textContent = placeholderText;
 
                 select.appendChild(defaultOption);
 
@@ -254,14 +298,13 @@
 
                     option.value = grade.id || grade.number;
                     option.textContent =
-                        grade.name || grade.title || ("پایه " + option.value);
+                        grade.name ||
+                        grade.title ||
+                        "پایه " + option.value;
 
                     select.appendChild(option);
                 });
             });
-
-            this.renderGradeCards(dashboardContainer, grades);
-            this.renderGradeCards(allGradesContainer, grades);
         },
 
         renderGradeCards: function (container, grades) {
@@ -276,46 +319,77 @@
                 button.className = "grade-card";
 
                 const title = document.createElement("strong");
+
                 title.textContent =
-                    grade.name || grade.title || "پایه تحصیلی";
+                    grade.name ||
+                    grade.title ||
+                    "پایه تحصیلی";
 
                 const description = document.createElement("span");
+
                 description.textContent =
-                    grade.level || grade.stage || "";
+                    grade.level ||
+                    grade.stage ||
+                    "";
 
                 button.append(title, description);
 
                 button.addEventListener("click", () => {
-                    const gradeId = grade.id || grade.number;
-
-                    const select = document.getElementById("subjectGrade");
-
-                    if (select) {
-                        select.value = String(gradeId);
-                        select.dispatchEvent(new Event("change", {
-                            bubbles: true
-                        }));
-                    }
-
-                    this.showPage("subjects");
+                    this.selectGrade(grade);
                 });
 
                 container.appendChild(button);
             });
         },
 
-        /* Dashboard */
+        selectGrade: function (grade) {
+            const gradeId = grade.id || grade.number;
+
+            try {
+                localStorage.setItem(
+                    "darsyar_selected_grade",
+                    String(gradeId)
+                );
+            } catch (error) {
+                console.warn("Could not save grade.");
+            }
+
+            const subjectSelect =
+                document.getElementById("subjectGrade");
+
+            if (subjectSelect) {
+                subjectSelect.value = String(gradeId);
+
+                subjectSelect.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+            }
+
+            document.dispatchEvent(
+                new CustomEvent("darsyar:grade-selected", {
+                    detail: { grade: grade }
+                })
+            );
+
+            this.showPage("subjects");
+        },
+
+        /* =====================================
+           DASHBOARD
+        ===================================== */
 
         setupDashboard: function () {
             this.updateDashboard();
 
-            document.addEventListener("darsyar:results-updated", () => {
-                this.updateDashboard();
-            });
+            document.addEventListener(
+                "darsyar:results-updated",
+                () => this.updateDashboard()
+            );
 
-            document.addEventListener("darsyar:result-added", () => {
-                this.updateDashboard();
-            });
+            document.addEventListener(
+                "darsyar:result-added",
+                () => this.updateDashboard()
+            );
         },
 
         updateDashboard: function () {
@@ -358,7 +432,9 @@
             container.replaceChildren();
 
             if (!Array.isArray(results) || results.length === 0) {
-                container.textContent = "هنوز فعالیتی ثبت نشده است.";
+                container.textContent =
+                    "هنوز فعالیتی ثبت نشده است.";
+
                 container.classList.add("empty-state");
                 return;
             }
@@ -367,14 +443,20 @@
 
             results.slice(-5).reverse().forEach(result => {
                 const item = document.createElement("div");
+
                 item.className = "activity-item";
 
                 const title = document.createElement("strong");
+
                 title.textContent =
-                    result.title || result.examTitle || "آزمون";
+                    result.title ||
+                    result.examTitle ||
+                    "آزمون";
 
                 const score = document.createElement("span");
-                score.textContent = "نمره: " + Number(result.score || 0);
+
+                score.textContent =
+                    "نمره: " + Number(result.score || 0);
 
                 item.append(title, score);
                 container.appendChild(item);
@@ -385,9 +467,7 @@
             try {
                 const raw = localStorage.getItem("darsyar_" + key);
 
-                if (!raw) return fallback;
-
-                return JSON.parse(raw);
+                return raw ? JSON.parse(raw) : fallback;
             } catch (error) {
                 return fallback;
             }
@@ -401,54 +481,59 @@
             }
         },
 
-        /* Search */
+        /* =====================================
+           FOOTER
+        ===================================== */
 
-        setupGlobalSearch: function () {
-            const search = document.querySelector("[data-global-search]");
-
-            if (!search) return;
-
-            search.addEventListener("input", () => {
-                document.dispatchEvent(
-                    new CustomEvent("darsyar:search", {
-                        detail: {
-                            query: search.value.trim()
-                        }
-                    })
-                );
+        setupFooter: function () {
+            document.querySelectorAll("[data-current-year]").forEach(element => {
+                element.textContent = new Date().getFullYear();
             });
         },
 
-        /* Initialize other modules */
+        /* =====================================
+           MODULES
+        ===================================== */
 
         initializeModules: function () {
-            const modules = [
+            const moduleNames = [
                 "DarsYarLessons",
                 "DarsYarExams",
                 "DarsYarResults",
                 "DarsYarAdmin"
             ];
 
-            modules.forEach(name => {
+            moduleNames.forEach(name => {
                 const module = window[name];
 
-                if (module && typeof module.init === "function") {
+                if (
+                    module &&
+                    typeof module.init === "function"
+                ) {
                     try {
                         module.init();
+                        console.log(name + " initialized.");
                     } catch (error) {
-                        console.error("خطا در اجرای " + name, error);
+                        console.error(
+                            "Module error:",
+                            name,
+                            error
+                        );
                     }
                 }
             });
         }
     };
 
-    window.DarsYarApp = App;
+    window.DarsYarApp = DarsYarApp;
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => App.init());
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => DarsYarApp.init()
+        );
     } else {
-        App.init();
+        DarsYarApp.init();
     }
 
 })();
