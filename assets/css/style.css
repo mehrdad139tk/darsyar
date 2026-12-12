@@ -1,0 +1,917 @@
+
+/* =========================================
+   DARSYAR - MAIN STYLESHEET
+   File: assets/css/style.css
+   ========================================= */
+
+/* ---------- 1. Variables ---------- */
+
+:root {
+  --bg: #0b1120;
+  --bg-soft: #111a2d;
+  --surface: #172238;
+  --surface-light: #1d2b43;
+  --surface-hover: #243650;
+
+  --primary: #7c83ff;
+  --primary-dark: #6269e8;
+  --primary-soft: rgba(124, 131, 255, 0.13);
+
+  --secondary: #20c9a6;
+  --secondary-soft: rgba(32, 201, 166, 0.13);
+
+  --warning: #f5b84b;
+  --danger: #f16b79;
+  --success: #31c48d;
+
+  --text: #f1f5ff;
+  --text-soft: #a7b3c9;
+  --text-muted: #74839d;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 23px;
+  --radius-xl: 30px;
+
+  --shadow:
+    0 15px 40px rgba(0, 0, 0, 0.18);
+
+  --sidebar-width: 260px;
+
+  --font: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* ---------- 2. Reset ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 15px;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.8;
+  direction: rtl;
+  text-align: right;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input,
+select,
+textarea {
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  padding-right: 22px;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------- 3. Scrollbar ---------- */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #34425e;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #53658b;
+}
+
+/* ---------- 4. Main Layout ---------- */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px;
+  flex: 1;
+}
+
+/* ---------- 5. Sidebar ---------- */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: #10192b;
+  border-left: 1px solid var(--border);
+  padding: 25px 17px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 8px 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #858aff, #5c62db);
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(124, 131, 255, 0.25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-text span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ---------- 6. Navigation ---------- */
+
+.main-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 25px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--text-soft);
+  text-align: right;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-item span {
+  width: 24px;
+  text-align: center;
+  font-size: 19px;
+}
+
+.nav-item:hover {
+  background: var(--surface);
+  color: white;
+  transform: translateX(-2px);
+}
+
+.nav-item.active {
+  background: var(--primary-soft);
+  border-color: rgba(124, 131, 255, 0.18);
+  color: #aeb2ff;
+  font-weight: 700;
+}
+
+/* ---------- 7. Sidebar Bottom ---------- */
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.sidebar-note {
+  padding: 17px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 131, 255, 0.15),
+    rgba(32, 201, 166, 0.08)
+  );
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.sidebar-note strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.sidebar-note p {
+  color: var(--text-soft);
+  font-size: 11px;
+}
+
+.version {
+  display: block;
+  margin-top: 17px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* ---------- 8. Topbar ---------- */
+
+.topbar {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 30px;
+  background: rgba(16, 25, 43, 0.75);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-title h1 {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.topbar-title p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: #b7baff;
+  font-weight: 800;
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: white;
+  font-size: 19px;
+}
+
+/* ---------- 9. Pages ---------- */
+
+.page {
+  display: none;
+  animation: pageEnter 0.25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-intro {
+  margin-bottom: 25px;
+}
+
+.page-intro h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.page-intro p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ---------- 10. Welcome Banner ---------- */
+
+.welcome-banner {
+  position: relative;
+  min-height: 230px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(32, 201, 166, 0.22),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #293b72, #4a4b9e 55%, #5b62ba);
+  box-shadow: var(--shadow);
+}
+
+.welcome-banner h2 {
+  max-width: 650px;
+  font-size: clamp(22px, 3vw, 33px);
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.welcome-banner p {
+  max-width: 650px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #aebaff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.welcome-symbol {
+  width: 130px;
+  height: 130px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 70px;
+  transform: rotate(-8deg);
+}
+
+/* ---------- 11. Section Headings ---------- */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 32px 0 17px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* ---------- 12. Cards ---------- */
+
+.panel,
+.stat-card,
+.grade-card,
+.subject-card,
+.lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.stat-card {
+  padding: 21px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(124, 131, 255, 0.3);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: #b1b5ff;
+  font-size: 20px;
+}
+
+.stat-label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.stat-card small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+/* ---------- 13. Buttons ---------- */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 10px 19px;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 12px;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.primary-button {
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 6px 16px rgba(124, 131, 255, 0.16);
+}
+
+.primary-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(124, 131, 255, 0.22);
+}
+
+.secondary-button {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-light);
+  color: var(--text);
+}
+
+.secondary-button:hover {
+  background: var(--surface-hover);
+}
+
+.danger-button {
+  border: 1px solid rgba(241, 107, 121, 0.25);
+  background: rgba(241, 107, 121, 0.12);
+  color: #ff9aa5;
+}
+
+.danger-button:hover {
+  background: rgba(241, 107, 121, 0.2);
+}
+
+.text-button {
+  min-height: auto;
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
+  color: #aeb2ff;
+}
+
+.text-button:hover {
+  color: white;
+}
+
+/* ---------- 14. Forms ---------- */
+
+label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  outline: none;
+  background: #101a2d;
+  color: var(--text);
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #687994;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124, 131, 255, 0.12);
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: #172238;
+  color: white;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 2;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  min-height: auto;
+  accent-color: var(--primary);
+}
+
+/* ---------- 15. Empty States ---------- */
+
+.empty-state {
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+/* ---------- 16. Footer ---------- */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 30px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* ---------- 17. Utility Classes ---------- */
+
+.hidden {
+  display: none !important;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.w-full {
+  width: 100%;
+}
+
+.mt-1 {
+  margin-top: 8px;
+}
+
+.mt-2 {
+  margin-top: 16px;
+}
+
+.mt-3 {
+  margin-top: 24px;
+}
+
+.mb-1 {
+  margin-bottom: 8px;
+}
+
+.mb-2 {
+  margin-bottom: 16px;
+}
+
+.mb-3 {
+  margin-bottom: 24px;
+}
+
+.rounded {
+  border-radius: var(--radius-md);
+}
+
+.surface {
+  background: var(--surface);
+}
+
+/* ---------- 18. Focus Accessibility ---------- */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+}
+
+/* ---------- 19. Responsive: Tablet ---------- */
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-width: 225px;
+  }
+
+  .page-container {
+    padding: 23px;
+  }
+
+  .welcome-banner {
+    padding: 27px;
+  }
+
+  .welcome-symbol {
+    width: 105px;
+    height: 105px;
+    font-size: 55px;
+  }
+}
+
+/* ---------- 20. Responsive: Mobile ---------- */
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 270px;
+    transform: translateX(105%);
+    transition: transform 0.25s ease;
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: -15px 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .main-content {
+    margin-right: 0;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+  }
+
+  .topbar {
+    min-height: 75px;
+    padding: 12px 16px;
+  }
+
+  .topbar-title h1 {
+    font-size: 17px;
+  }
+
+  .topbar-title p {
+    font-size: 10px;
+  }
+
+  .page-container {
+    padding: 17px;
+  }
+
+  .welcome-banner {
+    min-height: auto;
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 22px;
+  }
+
+  .welcome-banner p {
+    font-size: 11px;
+  }
+
+  .welcome-symbol {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    font-size: 33px;
+  }
+
+  .student-chip {
+    padding: 5px;
+    border: none;
+  }
+
+  .student-chip > span:last-child {
+    display: none;
+  }
+
+  .section-heading {
+    margin-top: 25px;
+  }
+
+  .footer {
+    padding: 15px 18px;
+  }
+}
+
+/* ---------- 21. Small Mobile ---------- */
+
+@media (max-width: 420px) {
+  .page-container {
+    padding: 12px;
+  }
+
+  .welcome-banner {
+    padding: 20px 15px;
+  }
+
+  .welcome-symbol {
+    display: none;
+  }
+
+  .welcome-banner h2 {
+    font-size: 20px;
+  }
+
+  .topbar-title {
+    gap: 9px;
+  }
+
+  .topbar-title h1 {
+    font-size: 15px;
+  }
+
+  .brand-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .footer {
+    font-size: 9px;
+  }
+}
+
+/* ---------- 22. Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+ 
