@@ -4,285 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>درس‌یار | آموزش هوشمند</title>
+<title>درس‌یار | آموزش پایه‌های ۱ تا ۱۲</title>
 <style>
-:root{--bg:#091225;--panel:#14213b;--panel2:#1b2c4c;--blue:#3978ff;--cyan:#25d9cb;--muted:#a9b8d2}
+:root{--bg:#0b1020;--panel:#151e33;--panel2:#1d2943;--text:#f4f6ff;--muted:#aab5ce;--blue:#6c8cff;--green:#32c99a;--border:#2b3855}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{height:75px;background:#101b32;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #293b60}
-.logo{font-size:25px;font-weight:bold;color:var(--cyan)}
-.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 75px)}
-aside{background:#101a30;padding:20px 13px}
-aside button{width:100%;display:block;text-align:right;padding:14px;border:0;border-radius:12px;background:transparent;color:white;margin:5px 0;font-size:14px;cursor:pointer}
-aside button:hover,aside button.active{background:#263e6b;color:#8eb4ff}
-main{padding:25px;max-width:1400px;width:100%;margin:auto}
-.page{display:none}.page.active{display:block}
-.hero{padding:32px;border-radius:20px;background:linear-gradient(115deg,#087eaa,#2638a1,#6428b7);margin-bottom:20px}
-.hero h1{font-size:27px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 5%;background:linear-gradient(120deg,#172b55,#34256c);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:27px}
+header p{color:#d8defd;margin:8px 0 0}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 100px)}
+aside{background:#10182b;padding:20px;border-left:1px solid var(--border)}
+main{padding:25px;max-width:1300px;width:100%;margin:auto}
+nav button,.btn{width:100%;padding:13px;margin:5px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer;text-align:right;font-size:14px}
+nav button:hover,.btn:hover{background:#26385e}
+button.primary{background:var(--blue);color:white;border:0;text-align:center}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--border);border-radius:10px;background:#0d1629;color:white;font:inherit}
+textarea{min-height:120px;resize:vertical}
+label{color:var(--muted);font-size:13px}
+h2{margin-top:0}
 .muted{color:var(--muted);line-height:2}
-.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:18px 0}
-.card{background:var(--panel);border:1px solid #2a3c60;padding:19px;border-radius:16px}
-.stat{font-size:29px;color:var(--cyan);font-weight:bold;margin-top:8px}
-.action{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:9px;cursor:pointer;margin:5px}
-.secondary{background:#30415f}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;background:#0b1730;color:white;border:1px solid #405579;border-radius:9px;font:inherit}
-.question{background:var(--panel2);padding:17px;border-radius:12px;margin:13px 0}
-.option{display:block;padding:9px}
-.option input{width:auto}
-a{color:#8eb4ff}
-.badge{color:var(--cyan);font-size:13px}
-footer{text-align:center;padding:25px;color:var(--muted)}
-@media(max-width:700px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;padding:7px}aside button{min-width:max-content;text-align:center}main{padding:13px}.hero h1{font-size:21px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+.card h3{margin:0 0 10px}
+.card p{color:var(--muted);line-height:1.9}
+.gridbtn{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.gridbtn button{background:var(--panel2);border:1px solid var(--border);color:white;padding:15px;border-radius:12px;cursor:pointer;font:inherit}
+.gridbtn button:hover{border-color:var(--blue)}
+.section{background:var(--panel);padding:22px;border-radius:16px;border:1px solid var(--border);margin-bottom:18px}
+.tag{display:inline-block;background:#26375d;padding:6px 10px;border-radius:20px;color:#cbd7ff;font-size:12px}
+.lesson{white-space:pre-wrap;line-height:2.2;color:#e3e9fa}
+.question{padding:15px;background:#101a30;border-radius:12px;margin:12px 0}
+.option{display:block;padding:9px;cursor:pointer;color:#e3e9fa}
+.small{font-size:12px;color:var(--muted)}
+a{color:#9db5ff}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--border)}main{padding:15px}header h1{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">📘 درس‌یار</div>
- <div class="muted">یادگیری ساده‌تر، آینده روشن‌تر</div>
+ <div>
+  <h1>📚 درس‌یار</h1>
+  <p>همراه آموزشی پایهٔ اول تا دوازدهم</p>
+ </div>
+ <span class="tag">سامانه آموزش و آزمون</span>
 </header>
+
 <div class="layout">
 <aside>
- <button class="active" data-page="home">🏠 داشبورد</button>
- <button data-page="grades">🎓 پایه‌های تحصیلی</button>
- <button data-page="lessons">📚 درس‌ها</button>
- <button data-page="exams">📝 آزمون‌ها</button>
- <button data-page="notes">📂 جزوه‌ها</button>
- <button data-page="manage">⚙️ مدیریت محتوا</button>
- <button data-page="about">ℹ️ درباره ما</button>
+ <h3>منوی اصلی</h3>
+ <nav>
+  <button onclick="home()">🏠 داشبورد</button>
+  <button onclick="showGrades()">🎓 انتخاب پایه</button>
+  <button onclick="showAllLessons()">📖 همه درس‌ها</button>
+  <button onclick="showQuiz()">📝 آزمون</button>
+  <button onclick="showNotes()">📒 جزوه‌ها</button>
+  <button onclick="showAdd()">➕ افزودن محتوا</button>
+  <button onclick="showAbout()">ℹ️ درباره درس‌یار</button>
+ </nav>
+ <p class="small">نسخهٔ اولیه قابل توسعه</p>
 </aside>
-<main>
-<section id="home" class="page active">
- <div class="hero">
-  <h1>به درس‌یار خوش آمدی! 🌟</h1>
-  <p>درس بخوان، تمرین کن و پیشرفتت را ببین.</p>
-  <button class="action" onclick="go('grades')">شروع یادگیری ←</button>
- </div>
- <div class="stats">
-  <div class="card">پایه‌های تحصیلی<div class="stat">۱۲</div></div>
-  <div class="card">درس‌های ثبت‌شده<div class="stat" id="lessonStat">۱۵</div></div>
-  <div class="card">آزمون‌ها<div class="stat" id="examStat">۳</div></div>
-  <div class="card">جزوه‌های من<div class="stat" id="noteStat">۰</div></div>
- </div>
- <h2>دسترسی سریع</h2>
- <div class="grid">
-  <div class="card"><h3>🎓 پایه‌های تحصیلی</h3><p class="muted">انتخاب پایه و مشاهده درس‌ها</p><button class="action" onclick="go('grades')">ورود</button></div>
-  <div class="card"><h3>📝 آزمون آنلاین</h3><p class="muted">تمرین و سنجش آموخته‌ها</p><button class="action" onclick="go('exams')">شروع آزمون</button></div>
-  <div class="card"><h3>📂 جزوه‌ها</h3><p class="muted">مشاهده منابع آموزشی</p><button class="action" onclick="go('notes')">مشاهده</button></div>
- </div>
-</section>
 
-<section id="grades" class="page">
- <h2>پایه‌های تحصیلی</h2>
- <p class="muted">پایه مورد نظرت را انتخاب کن.</p>
- <div class="grid" id="gradeGrid"></div>
-</section>
-
-<section id="lessons" class="page">
- <h2>فهرست درس‌ها</h2>
- <input id="lessonSearch" placeholder="جست‌وجوی نام درس..." oninput="renderLessons()">
- <select id="gradeFilter" onchange="renderLessons()">
-  <option value="">همه پایه‌ها</option>
- </select>
- <div class="grid" id="lessonGrid"></div>
-</section>
-
-<section id="exams" class="page">
- <h2>آزمون‌های آنلاین</h2>
- <p class="muted">یک آزمون انتخاب کن و به سؤال‌ها پاسخ بده.</p>
- <div class="grid" id="examList"></div>
- <div id="quizArea"></div>
-</section>
-
-<section id="notes" class="page">
- <h2>جزوه‌ها و فایل‌های آموزشی</h2>
- <p class="muted">جزوه‌های اضافه‌شده در این مرورگر نمایش داده می‌شوند.</p>
- <div class="grid" id="noteList"></div>
-</section>
-
-<section id="manage" class="page">
- <h2>مدیریت محتوا</h2>
- <div class="card">
-  <h3>افزودن درس</h3>
-  <input id="lessonName" placeholder="نام درس">
-  <select id="lessonGrade"></select>
-  <button class="action" onclick="addLesson()">ثبت درس</button>
- </div>
- <div class="card">
-  <h3>افزودن سؤال آزمون</h3>
-  <input id="questionText" placeholder="متن سؤال">
-  <input id="option1" placeholder="گزینه اول">
-  <input id="option2" placeholder="گزینه دوم">
-  <input id="option3" placeholder="گزینه سوم">
-  <input id="option4" placeholder="گزینه چهارم">
-  <select id="correct">
-   <option value="0">پاسخ درست: گزینه اول</option>
-   <option value="1">پاسخ درست: گزینه دوم</option>
-   <option value="2">پاسخ درست: گزینه سوم</option>
-   <option value="3">پاسخ درست: گزینه چهارم</option>
-  </select>
-  <button class="action" onclick="addQuestion()">افزودن سؤال به آزمون عمومی</button>
- </div>
- <div class="card">
-  <h3>افزودن جزوه PDF</h3>
-  <input id="pdfTitle" placeholder="عنوان جزوه">
-  <input id="pdfFile" type="file" accept=".pdf,application/pdf">
-  <button class="action" onclick="addPdf()">ثبت جزوه</button>
- </div>
-</section>
-
-<section id="about" class="page">
- <div class="card">
-  <h2>درباره درس‌یار</h2>
-  <p class="muted">درس‌یار یک محیط آموزشی فارسی برای دانش‌آموزان پایه‌های اول تا دوازدهم است.</p>
-  <p class="muted">هدف ما فراهم کردن محیطی ساده برای مطالعه، تمرین و یادگیری است.</p>
- </div>
-</section>
-</main>
+<main id="app"></main>
 </div>
-<footer>© درس‌یار | سامانه آموزش و یادگیری</footer>
+
+<footer>درس‌یار | آموزش، تمرین و یادگیری</footer>
 
 <script>
-const defaultLessons=[
-[1,"فارسی"],[1,"ریاضی"],[1,"علوم"],
-[2,"فارسی"],[2,"ریاضی"],[2,"علوم"],
-[3,"فارسی"],[3,"ریاضی"],[3,"علوم"],
-[4,"فارسی"],[4,"ریاضی"],[4,"علوم"],
-[5,"فارسی"],[5,"ریاضی"],[5,"علوم"],
-[6,"فارسی"],[6,"ریاضی"],[6,"علوم"],
-[7,"ریاضی"],[7,"علوم"],[7,"فارسی"],
-[8,"ریاضی"],[8,"علوم"],[8,"فارسی"],
-[9,"ریاضی"],[9,"علوم"],[9,"فارسی"],
-[10,"ریاضی"],[10,"فیزیک"],[10,"شیمی"],[10,"زیست‌شناسی"],
-[11,"ریاضی"],[11,"فیزیک"],[11,"شیمی"],[11,"زیست‌شناسی"],
-[12,"ریاضی"],[12,"فیزیک"],[12,"شیمی"],[12,"زیست‌شناسی"]
-].map((x,i)=>({id:i+1,grade:x[0],name:x[1]}));
+const KEY="darsyar_content_v1";
+const grades=Array.from({length:12},(_,i)=>i+1);
+const defaultSubjects={
+  1:["فارسی","ریاضی","علوم","قرآن","هدیه‌های آسمان"],
+  2:["فارسی","ریاضی","علوم","قرآن","هدیه‌های آسمان"],
+  3:["فارسی","ریاضی","علوم","مطالعات اجتماعی","قرآن"],
+  4:["فارسی","ریاضی","علوم","مطالعات اجتماعی","قرآن"],
+  5:["فارسی","ریاضی","علوم","مطالعات اجتماعی","قرآن"],
+  6:["فارسی","ریاضی","علوم","مطالعات اجتماعی","قرآن"],
+  7:["فارسی","ریاضی","علوم","عربی","زبان انگلیسی","مطالعات اجتماعی"],
+  8:["فارسی","ریاضی","علوم","عربی","زبان انگلیسی","مطالعات اجتماعی"],
+  9:["فارسی","ریاضی","علوم","عربی","زبان انگلیسی","مطالعات اجتماعی"],
+  10:["فارسی","عربی","دین و زندگی","زبان انگلیسی","ریاضی","فیزیک","شیمی"],
+  11:["فارسی","عربی","دین و زندگی","زبان انگلیسی","ریاضی","فیزیک","شیمی"],
+  12:["فارسی","عربی","دین و زندگی","زبان انگلیسی","ریاضی","فیزیک","شیمی"]
+};
+const fields=["عمومی","ریاضی","تجربی","انسانی","فنی‌وحرفه‌ای","کاردانش"];
+let data=load();
+let currentGrade=1,currentSubject="",currentField="عمومی";
 
-const defaultQuestions=[
-{q:"کدام سیاره به سیاره سرخ معروف است؟",o:["زمین","مریخ","زهره","مشتری"],a:1},
-{q:"حاصل ۷ × ۸ چند است؟",o:["۵۴","۵۶","۶۴","۴۸"],a:1},
-{q:"آب از ترکیب کدام دو عنصر ساخته شده است؟",o:["اکسیژن و هیدروژن","کربن و آهن","نیتروژن و کربن","آهن و اکسیژن"],a:0}
-];
-
-let lessons=JSON.parse(localStorage.getItem("dyLessons")||"null")||defaultLessons;
-let questions=JSON.parse(localStorage.getItem("dyQuestions")||"null")||defaultQuestions;
-let notes=JSON.parse(localStorage.getItem("dyNotes")||"[]");
-let currentQuestions=[];
-let currentAnswers={};
-
+function load(){
+ try{return JSON.parse(localStorage.getItem(KEY))||[]}
+ catch(e){return []}
+}
 function save(){
- localStorage.setItem("dyLessons",JSON.stringify(lessons));
- localStorage.setItem("dyQuestions",JSON.stringify(questions));
- localStorage.setItem("dyNotes",JSON.stringify(notes));
+ localStorage.setItem(KEY,JSON.stringify(data));
 }
-function go(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("aside button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- if(id==="lessons")renderLessons();
- if(id==="notes")renderNotes();
- if(id==="exams")renderExams();
+function el(id){return document.getElementById(id)}
+function safe(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-document.querySelectorAll("aside button").forEach(b=>b.onclick=()=>go(b.dataset.page));
-
-function buildGrades(){
- const grid=document.getElementById("gradeGrid");
- for(let i=1;i<=12;i++){
-  const c=document.createElement("div");c.className="card";
-  c.innerHTML=`<h3>🎓 پایه ${i}</h3><p class="muted">${i<=6?"ابتدایی":i<=9?"متوسطه اول":"متوسطه دوم"}</p><button class="action">مشاهده درس‌ها</button>`;
-  c.querySelector("button").onclick=()=>{document.getElementById("gradeFilter").value=i;go("lessons")};
-  grid.appendChild(c);
+function home(){
+ el("app").innerHTML=`
+ <h2>خوش آمدی به درس‌یار 🌟</h2>
+ <p class="muted">پایه‌ات را انتخاب کن، درس‌ها را ببین و آموزش و آزمون را دنبال کن.</p>
+ <div class="cards">
+  <div class="card"><h3>۱۲ پایه</h3><p>از اول ابتدایی تا دوازدهم</p></div>
+  <div class="card"><h3>${data.length} محتوای ثبت‌شده</h3><p>محتوای افزوده‌شده در این مرورگر</p></div>
+  <div class="card"><h3>آزمون و تمرین</h3><p>سنجش یادگیری</p></div>
+ </div>
+ <div class="section"><h3>انتخاب سریع پایه</h3><div class="gridbtn">
+ ${grades.map(n=>`<button onclick="selectGrade(${n})">پایه ${n}</button>`).join("")}
+ </div></div>
+ <div class="section"><h3>منابع رسمی</h3>
+ <p class="muted">برای بررسی کتاب‌های رسمی هر سال و رشته از پایگاه کتاب‌های درسی استفاده کن.</p>
+ <a href="https://chap.sch.ir/" target="_blank" rel="noopener">ورود به پایگاه کتاب‌های درسی</a>
+ </div>`;
+}
+function showGrades(){
+ el("app").innerHTML=`<h2>انتخاب پایه تحصیلی</h2><p class="muted">یکی از پایه‌ها را انتخاب کن.</p>
+ <div class="gridbtn">${grades.map(n=>`<button onclick="selectGrade(${n})">پایه ${n}</button>`).join("")}</div>`;
+}
+function selectGrade(n){
+ currentGrade=n;
+ if(n>=10){
+  el("app").innerHTML=`<h2>پایه ${n}</h2><p class="muted">رشته را انتخاب کن.</p>
+  <div class="gridbtn">${fields.map(f=>`<button onclick="selectField('${f}')">${f}</button>`).join("")}</div>`;
+ }else{
+  currentField="عمومی";showSubjects();
  }
 }
-function buildSelects(){
- for(let i=1;i<=12;i++){
-  document.getElementById("gradeFilter").add(new Option("پایه "+i,i));
-  document.getElementById("lessonGrade").add(new Option("پایه "+i,i));
+function selectField(f){currentField=f;showSubjects()}
+function subjectsForGrade(){
+ let list=[...(defaultSubjects[currentGrade]||[])];
+ if(currentGrade>=10){
+  if(currentField==="ریاضی")list.push("هندسه","حسابان","آمار و احتمال");
+  if(currentField==="تجربی")list.push("زیست‌شناسی","زمین‌شناسی");
+  if(currentField==="انسانی")list.push("علوم و فنون ادبی","جامعه‌شناسی","اقتصاد","فلسفه");
+  if(currentField==="فنی‌وحرفه‌ای"||currentField==="کاردانش")list.push("دروس تخصصی رشته","کارگاه عملی");
  }
+ data.filter(x=>x.grade===currentGrade&&x.field===currentField).forEach(x=>{if(!list.includes(x.subject))list.push(x.subject)});
+ return list;
 }
-function renderLessons(){
- const q=document.getElementById("lessonSearch").value.trim();
- const g=document.getElementById("gradeFilter").value;
- const found=lessons.filter(x=>(!g||String(x.grade)===g)&&x.name.includes(q));
- document.getElementById("lessonGrid").innerHTML=found.map(x=>`
- <div class="card"><span class="badge">پایه ${x.grade}</span><h3>📘 ${escapeText(x.name)}</h3>
- <p class="muted">محتوای آموزشی این درس در حال تکمیل است.</p></div>`).join("")||"<p>درسی پیدا نشد.</p>";
- document.getElementById("lessonStat").textContent=lessons.length;
+function showSubjects(){
+ let list=subjectsForGrade();
+ el("app").innerHTML=`<h2>درس‌های پایه ${currentGrade}</h2>
+ <p class="muted">رشته: ${safe(currentField)} | فهرست زیر نمونهٔ اولیه است و باید با فهرست رسمی همان سال تطبیق داده شود.</p>
+ <input id="subjectSearch" placeholder="جست‌وجوی نام درس..." oninput="filterSubjects()">
+ <div class="gridbtn" id="subjectList">${list.map(s=>`<button onclick="openSubject('${safe(s)}')">${safe(s)}</button>`).join("")}</div>`;
 }
-function addLesson(){
- const name=document.getElementById("lessonName").value.trim();
- const grade=Number(document.getElementById("lessonGrade").value);
- if(!name)return alert("نام درس را وارد کن.");
- lessons.push({id:Date.now(),grade,name});save();
- document.getElementById("lessonName").value="";
- renderLessons();alert("درس ثبت شد.");
+function filterSubjects(){
+ let q=el("subjectSearch").value.trim();
+ let list=subjectsForGrade().filter(s=>s.includes(q));
+ el("subjectList").innerHTML=list.map(s=>`<button onclick="openSubject('${safe(s)}')">${safe(s)}</button>`).join("")||"درسی پیدا نشد.";
 }
-function renderExams(){
- document.getElementById("examList").innerHTML=`
- <div class="card"><h3>آزمون عمومی</h3><p class="muted">${questions.length} سؤال</p><button class="action" onclick="startQuiz()">شروع آزمون</button></div>
- <div class="card"><h3>تمرین ریاضی</h3><p class="muted">تمرین محاسباتی</p><button class="action" onclick="startMath()">شروع تمرین</button></div>`;
- document.getElementById("examStat").textContent=2;
+function openSubject(s){
+ currentSubject=s;
+ let items=data.filter(x=>x.grade===currentGrade&&x.subject===s&&(x.field===currentField||currentGrade<10));
+ el("app").innerHTML=`<h2>${safe(s)} | پایه ${currentGrade}</h2>
+ <p class="muted">رشته: ${safe(currentField)}</p>
+ <div class="section"><h3>محتوای این درس</h3>
+ ${items.length?items.map((x,i)=>`
+ <div class="question"><b>${safe(x.title)}</b>
+ <p class="muted">${safe(x.lesson.slice(0,180))}${x.lesson.length>180?"...":""}</p>
+ <button class="btn" onclick="readLesson(${data.indexOf(x)})">مطالعه درس</button>
+ </div>`).join(""):`<p class="muted">هنوز محتوای تألیفی برای این درس ثبت نشده است.</p>`}
+ </div>
+ <button class="btn primary" onclick="showAdd('${safe(s)}')">افزودن آموزش یا جزوه برای این درس</button>
+ <button class="btn" onclick="showQuiz()">رفتن به آزمون</button>`;
 }
-function startQuiz(){
- currentQuestions=questions;currentAnswers={};showQuiz("آزمون عمومی");
+function readLesson(i){
+ let x=data[i];
+ el("app").innerHTML=`<button class="btn" onclick="openSubject('${safe(x.subject)}')">← بازگشت به درس</button>
+ <h2>${safe(x.title)}</h2>
+ <span class="tag">پایه ${x.grade} | ${safe(x.subject)}</span>
+ <div class="section"><h3>متن آموزش</h3><div class="lesson">${safe(x.lesson)}</div></div>
+ <div class="section"><h3>جزوه و نکته‌ها</h3><div class="lesson">${safe(x.notes||"جزوه‌ای ثبت نشده است.")}</div></div>
+ <div class="section"><h3>نمونه‌سؤال</h3><div class="lesson">${safe(x.samples||"نمونه‌سؤالی ثبت نشده است.")}</div></div>
+ ${x.pdf?`<a href="${safe(x.pdf)}" target="_blank" rel="noopener">مشاهده فایل PDF</a>`:""}`;
 }
-function startMath(){
- currentQuestions=[{q:"حاصل ۱۲ + ۱۵ چند است؟",o:["۲۵","۲۷","۲۹","۳۰"],a:1},
- {q:"حاصل ۹ × ۶ چند است؟",o:["۵۴","۴۶","۵۶","۶۴"],a:0}];
- currentAnswers={};showQuiz("تمرین ریاضی");
+function showAllLessons(){
+ el("app").innerHTML=`<h2>جست‌وجوی محتوا</h2>
+ <input id="allSearch" placeholder="نام درس یا عنوان آموزش..." oninput="filterAll()">
+ <div id="allResults"></div>`;
+ filterAll();
 }
-function showQuiz(title){
- let html=`<div class="card"><h3>${title}</h3>`;
- currentQuestions.forEach((q,i)=>{
- html+=`<div class="question"><b>${i+1}. ${escapeText(q.q)}</b>`;
- q.o.forEach((o,j)=>html+=`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${escapeText(o)}</label>`);
- html+="</div>";
- });
- html+=`<button class="action" onclick="submitQuiz()">ثبت پاسخ‌ها و دیدن نتیجه</button><div id="quizResult"></div></div>`;
- document.getElementById("quizArea").innerHTML=html;
+function filterAll(){
+ let q=el("allSearch").value.toLowerCase();
+ let list=data.filter(x=>(x.title+" "+x.subject+" "+x.grade).toLowerCase().includes(q));
+ el("allResults").innerHTML=list.map(x=>`<div class="question"><b>پایه ${x.grade} | ${safe(x.subject)}</b><p>${safe(x.title)}</p><button class="btn" onclick="readLesson(${data.indexOf(x)})">مطالعه</button></div>`).join("")||"<p class='muted'>محتوایی ثبت نشده است.</p>";
 }
-function submitQuiz(){
- let score=0,detail="";
- currentQuestions.forEach((q,i)=>{
- const selected=document.querySelector(`input[name="q${i}"]:checked`);
- const answer=selected?Number(selected.value):-1;
- if(answer===q.a)score++;
- detail+=`<p>${i+1}. ${answer===q.a?"✅ درست":"❌ نادرست"} — پاسخ درست: ${escapeText(q.o[q.a])}</p>`;
- });
- const percent=Math.round(score/currentQuestions.length*100);
- document.getElementById("quizResult").innerHTML=`<h3>نمره: ${score} از ${currentQuestions.length} (${percent}٪)</h3>${detail}`;
+function showNotes(){
+ let list=data.filter(x=>x.notes);
+ el("app").innerHTML=`<h2>جزوه‌ها</h2>${list.map(x=>`<div class="question"><b>پایه ${x.grade} | ${safe(x.subject)}</b><p>${safe(x.title)}</p><button class="btn" onclick="readLesson(${data.indexOf(x)})">مشاهده جزوه</button></div>`).join("")||"<p class='muted'>هنوز جزوه‌ای ثبت نشده است.</p>"}`;
 }
-function addQuestion(){
- const q=document.getElementById("questionText").value.trim();
- const o=[1,2,3,4].map(i=>document.getElementById("option"+i).value.trim());
- if(!q||o.some(x=>!x))return alert("سؤال و هر چهار گزینه را کامل کن.");
- questions.push({q,o,a:Number(document.getElementById("correct").value)});
- save();renderExams();alert("سؤال به آزمون عمومی اضافه شد.");
- document.getElementById("questionText").value="";
- [1,2,3,4].forEach(i=>document.getElementById("option"+i).value="");
+function showAdd(subject=""){
+ el("app").innerHTML=`<h2>افزودن محتوای آموزشی</h2>
+ <p class="muted">اطلاعات آموزشی خودت را وارد کن. این نسخه اطلاعات را در همین مرورگر ذخیره می‌کند.</p>
+ <div class="section">
+ <label>پایه</label><select id="newGrade">${grades.map(n=>`<option value="${n}" ${n===currentGrade?"selected":""}>${n}</option>`).join("")}</select>
+ <label>رشته</label><select id="newField">${fields.map(f=>`<option ${f===currentField?"selected":""}>${f}</option>`).join("")}</select>
+ <label>نام درس</label><input id="newSubject" value="${safe(subject||currentSubject)}" placeholder="مثلاً ریاضی">
+ <label>عنوان آموزش</label><input id="newTitle" placeholder="مثلاً فصل اول">
+ <label>متن آموزش</label><textarea id="newLesson" placeholder="توضیحات و آموزش تألیفی درس..."></textarea>
+ <label>جزوه و نکته‌های مهم</label><textarea id="newNotes" placeholder="خلاصه و نکته‌ها..."></textarea>
+ <label>نمونه‌سؤال و پاسخ</label><textarea id="newSamples" placeholder="سؤال‌ها و پاسخ تشریحی..."></textarea>
+ <label>پیوند PDF مجاز (اختیاری)</label><input id="newPdf" placeholder="https://...">
+ <button class="btn primary" onclick="addContent()">ذخیره محتوا</button>
+ </div>`;
 }
-function addPdf(){
- const title=document.getElementById("pdfTitle").value.trim();
- const file=document.getElementById("pdfFile").files[0];
- if(!title||!file)return alert("عنوان و فایل PDF را انتخاب کن.");
- if(file.size>700000)return alert("برای این نسخه فایل کوچک‌تر از ۷۰۰ کیلوبایت انتخاب کن.");
- const reader=new FileReader();
- reader.onload=()=>{
-  notes.push({title,data:reader.result});
-  try{save();renderNotes();alert("جزوه ذخیره شد.");}
-  catch(e){notes.pop();alert("فضای ذخیره مرورگر کافی نیست.");}
+function addContent(){
+ let x={
+ grade:Number(el("newGrade").value),
+ field:el("newField").value,
+ subject:el("newSubject").value.trim(),
+ title:el("newTitle").value.trim(),
+ lesson:el("newLesson").value.trim(),
+ notes:el("newNotes").value.trim(),
+ samples:el("newSamples").value.trim(),
+ pdf:el("newPdf").value.trim()
  };
- reader.readAsDataURL(file);
+ if(!x.subject||!x.title||!x.lesson){alert("نام درس، عنوان و متن آموزش را وارد کن.");return}
+ data.push(x);save();alert("محتوا ذخیره شد.");openSubject(x.subject);
 }
-function renderNotes(){
- document.getElementById("noteList").innerHTML=notes.map((n,i)=>`
- <div class="card"><h3>📄 ${escapeText(n.title)}</h3>
- <a href="${n.data}" target="_blank" rel="noopener">مشاهده PDF</a>
- <button class="action secondary" onclick="deleteNote(${i})">حذف</button></div>`).join("")||"<p>هنوز جزوه‌ای ثبت نشده است.</p>";
- document.getElementById("noteStat").textContent=notes.length;
+const quiz=[
+ {q:"حاصل ۷ × ۸ کدام است؟",o:["۵۴","۵۶","۶۴","۴۸"],a:1},
+ {q:"کدام مورد برای پایان جملهٔ پرسشی مناسب است؟",o:["،", "؟", "؛", "—"],a:1},
+ {q:"آب در شرایط معمول در چند درجهٔ سانتی‌گراد می‌جوشد؟",o:["۵۰","۷۵","۱۰۰","۱۵۰"],a:2}
+];
+function showQuiz(){
+ el("app").innerHTML=`<h2>آزمون عمومی نمونه</h2><p class="muted">این آزمون کوتاه فقط نمونهٔ عملکرد آزمون‌ساز است.</p>
+ <div class="section" id="quizArea">${quiz.map((q,i)=>`
+ <div class="question"><b>${i+1}. ${q.q}</b>
+ ${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label>`).join("")}</div>`).join("")}
+ <button class="btn primary" onclick="gradeQuiz()">ثبت پاسخ‌ها و دیدن نمره</button>
+ </div>`;
 }
-function deleteNote(i){if(confirm("این جزوه حذف شود؟")){notes.splice(i,1);save();renderNotes()}}
-function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-buildGrades();buildSelects();renderLessons();renderExams();renderNotes();
+function gradeQuiz(){
+ let score=0,html="";
+ quiz.forEach((q,i)=>{
+ let chosen=document.querySelector('input[name="q'+i+'"]:checked');
+ let ok=chosen&&Number(chosen.value)===q.a;
+ if(ok)score++;
+ html+=`<p>${i+1}. ${ok?"✅ درست":"❌ نادرست"} — پاسخ صحیح: ${q.o[q.a]}</p>`;
+ });
+ el("quizArea").innerHTML=`<h3>نتیجه: ${score} از ${quiz.length}</h3>${html}<button class="btn" onclick="showQuiz()">تکرار آزمون</button>`;
+}
+function showAbout(){
+ el("app").innerHTML=`<h2>درباره درس‌یار</h2><div class="section">
+ <p class="muted">درس‌یار بستری برای سازمان‌دهی آموزش، جزوه، تمرین و آزمون پایه‌های اول تا دوازدهم است.</p>
+ <p class="muted">این نسخه یک نمونهٔ اولیه است. داده‌ها فقط در مرورگر فعلی ذخیره می‌شوند و هنوز حساب کاربری، سرور، پایگاه داده مشترک و پنل مدیریت امن ندارد.</p>
+ <p><a href="https://chap.sch.ir/" target="_blank" rel="noopener">پایگاه رسمی کتاب‌های درسی</a></p>
+ </div>`;
+}
+home();
 </script>
 </body>
 </html>
