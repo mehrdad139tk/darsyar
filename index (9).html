@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درسیار | سامانه هوشمند آموزش</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --navy:#10152d;--navy2:#192142;--purple:#7656e8;
+ --gold:#e7bd68;--bg:#f5f6fc;--text:#222640;
+ --muted:#7d8299;--white:#fff;--border:#e8e9f1;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+header{
+ background:var(--navy);color:white;padding:15px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:10;
+ box-shadow:0 5px 25px #10152d25
+}
+.logo{font-size:25px;font-weight:900;color:var(--gold);cursor:pointer}
+.logo span{color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.header-btn{
+ border:0;background:transparent;color:white;padding:10px 14px;
+ border-radius:10px;font-size:13px
+}
+nav button:hover,.header-btn:hover{background:#ffffff18}
+.header-btn{background:var(--purple)}
+.container{width:min(1150px,92%);margin:auto}
+.hero{
+ background:linear-gradient(120deg,#10152d,#30245c);
+ color:white;padding:65px 7%;border-radius:0 0 35px 35px;
+ display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;
+}
+.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.5;margin:0 0 15px}
+.hero p{color:#d5d4e7;line-height:2}
+.hero-art{
+ background:linear-gradient(135deg,#7656e8,#a18cf3);
+ border-radius:30px;padding:30px;text-align:center;
+ font-size:70px;box-shadow:0 20px 50px #0003
+}
+.btn{
+ border:0;border-radius:11px;padding:12px 19px;
+ background:var(--purple);color:white;font-weight:700;
+ transition:.2s
+}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#29213a}
+.btn.dark{background:var(--navy)}
+.btn.light{background:#efecff;color:#6046c6}
+.btn.danger{background:#d94d64}
+.btn.small{padding:8px 12px;font-size:12px}
+.section{padding:35px 0}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.section-title h2{margin:0;font-size:23px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{
+ background:white;border:1px solid var(--border);border-radius:19px;
+ padding:20px;box-shadow:0 5px 22px #17204b08
+}
+.card h3{margin:8px 0}
+.grade-card{cursor:pointer;transition:.2s;border-bottom:4px solid var(--purple)}
+.grade-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #2222}
+.grade-icon{font-size:35px}
+.tag{display:inline-block;background:#f0edff;color:#674dc9;padding:5px 10px;border-radius:30px;font-size:11px}
+.search{
+ width:100%;padding:14px 17px;border:1px solid var(--border);
+ border-radius:13px;background:white;outline:none;font-size:14px
+}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+.course-card{display:flex;flex-direction:column;gap:10px}
+.course-card .btn{margin-top:auto}
+.course-icon{
+ width:48px;height:48px;border-radius:14px;background:#f0edff;
+ display:grid;place-items:center;font-size:23px
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:25px 0}
+.stat{background:white;border-radius:16px;padding:20px;border:1px solid var(--border)}
+.stat strong{font-size:27px;color:var(--purple);display:block}
+.panel{background:white;border-radius:20px;padding:24px;border:1px solid var(--border);margin:20px 0}
+.panel h2,.panel h3{margin-top:0}
+input,textarea,select{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:10px;background:white;outline:none;margin:6px 0 13px
+}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.lesson{
+ border:1px solid var(--border);border-radius:14px;
+ padding:17px;margin:12px 0;background:#fff
+}
+.lesson h3{margin-top:0}
+.lesson-content{line-height:2.2;white-space:pre-wrap}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.notice{background:#fff8e9;border-right:4px solid var(--gold);padding:14px;border-radius:10px;line-height:2;font-size:13px}
+.success{background:#eaf8ef;color:#287b48;padding:12px;border-radius:10px}
+.hidden{display:none!important}
+footer{background:var(--navy);color:#ddd;padding:35px 5%;margin-top:50px;text-align:center;line-height:2}
+footer strong{color:var(--gold)}
+.modal{
+ position:fixed;inset:0;background:#080b1dcc;z-index:30;
+ display:grid;place-items:center;padding:15px
+}
+.modal-box{background:white;border-radius:20px;padding:25px;width:min(440px,100%);max-height:90vh;overflow:auto}
+.close{float:left;border:0;background:#eee;border-radius:8px;padding:6px 11px}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.quiz-option{display:block;width:100%;text-align:right;padding:12px;margin:8px 0;background:#f6f5fb;border:1px solid var(--border);border-radius:10px}
+.quiz-option:hover{border-color:var(--purple)}
+.quiz-option:disabled{cursor:default;opacity:.9}
+.progress-track{height:9px;background:#eceaf5;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:20px}
+.filter-row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.quiz-feedback{padding:13px;border-radius:12px;margin:12px 0;line-height:1.9}
+.quiz-feedback.good{background:#eaf8ef;color:#287b48}
+.quiz-feedback.bad{background:#fff1f1;color:#a13b48}
+@media(max-width:600px){.filter-row{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;padding:40px 7%}
+ .hero-art{font-size:45px}
+ header{position:relative}
+ nav{width:100%}
+ nav button{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" onclick="home()">درس<span>یار</span></div>
+ <nav>
+  <button onclick="home()">صفحه اصلی</button>
+  <button onclick="showGrades()">پایه‌های تحصیلی</button>
+  <button onclick="showAllCourses()">دوره‌ها</button>
+  <button onclick="dashboard()">پنل من</button>
+ </nav>
+ <button class="header-btn" onclick="auth()">ورود / ثبت‌نام</button>
+</header>
+
+<main id="app"></main>
+
+<footer>
+ <strong>درسیار</strong>
+ <p>مسیر یادگیری آسان‌تر، آینده‌ای روشن‌تر</p>
+ <small>نسخه آزمایشی آموزشی درسیار</small>
+</footer>
+
+<div id="modal" class="hidden"></div>
+
+<script>
+const KEY="darsyar_complete_v1";
+
+const grades=[
+ {id:1,name:"اول ابتدایی",stage:"ابتدایی"},
+ {id:2,name:"دوم ابتدایی",stage:"ابتدایی"},
+ {id:3,name:"سوم ابتدایی",stage:"ابتدایی"},
+ {id:4,name:"چهارم ابتدایی",stage:"ابتدایی"},
+ {id:5,name:"پنجم ابتدایی",stage:"ابتدایی"},
+ {id:6,name:"ششم ابتدایی",stage:"ابتدایی"},
+ {id:7,name:"هفتم",stage:"متوسطه اول"},
+ {id:8,name:"هشتم",stage:"متوسطه اول"},
+ {id:9,name:"نهم",stage:"متوسطه اول"},
+ {id:10,name:"دهم",stage:"متوسطه دوم"},
+ {id:11,name:"یازدهم",stage:"متوسطه دوم"},
+ {id:12,name:"دوازدهم",stage:"متوسطه دوم"}
+];
+
+const gradeSubjects={
+ 1:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان","هنر"],
+ 2:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان","هنر"],
+ 3:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان","مطالعات اجتماعی","هنر"],
+ 4:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان","مطالعات اجتماعی","هنر"],
+ 5:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان","مطالعات اجتماعی","هنر"],
+ 6:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان","مطالعات اجتماعی","هنر"],
+ 7:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","پیام‌های آسمان","مطالعات اجتماعی","زبان انگلیسی","عربی","کار و فناوری","تفکر و سبک زندگی","هنر"],
+ 8:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","پیام‌های آسمان","مطالعات اجتماعی","زبان انگلیسی","عربی","کار و فناوری","تفکر و سبک زندگی","هنر"],
+ 9:["فارسی","نگارش","ریاضی","علوم تجربی","قرآن","پیام‌های آسمان","مطالعات اجتماعی","زبان انگلیسی","عربی","کار و فناوری","آمادگی دفاعی","هنر"],
+ 10:["فارسی","نگارش","دین و زندگی","عربی","زبان انگلیسی","جغرافیا","تاریخ","هویت اجتماعی","ریاضی","فیزیک","شیمی","زیست‌شناسی","هندسه","اقتصاد","منطق","علوم و فنون ادبی","فلسفه","زمین‌شناسی","آمادگی دفاعی"],
+ 11:["فارسی","نگارش","دین و زندگی","عربی","زبان انگلیسی","تاریخ","جامعه‌شناسی","ریاضی","فیزیک","شیمی","زیست‌شناسی","هندسه","آمار و احتمال","روان‌شناسی","علوم و فنون ادبی","فلسفه","زمین‌شناسی"],
+ 12:["فارسی","نگارش","دین و زندگی","عربی","زبان انگلیسی","سلامت و بهداشت","هویت اجتماعی","ریاضی","فیزیک","شیمی","زیست‌شناسی","هندسه","گسسته","حسابان","جامعه‌شناسی","فلسفه","علوم و فنون ادبی","مدیریت خانواده و سبک زندگی"]
+};
+function subjectsForGrade(gradeId){return gradeSubjects[gradeId]||[];}
+
+
+const icons={
+ "ریاضی":"📐","فارسی":"📖","نگارش":"✍️","علوم تجربی":"🔬",
+ "علوم":"🔬","قرآن":"📗","هدیه‌های آسمان":"🌟",
+ "مطالعات اجتماعی":"🌍","زبان انگلیسی":"🌐","عربی":"📝",
+ "پیام‌های آسمان":"✨","کار و فناوری":"💻",
+ "تفکر و سبک زندگی":"💡","هنر":"🎨","فیزیک":"⚛️",
+ "شیمی":"🧪","زیست‌شناسی":"🧬","دین و زندگی":"📚",
+ "هندسه":"📏","آمار و احتمال":"📊","زمین‌شناسی":"🌋"
+};
+
+function loadDB(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved && Array.isArray(saved.courses))return saved;
+ }catch(e){}
+ return {users:[],courses:[],currentUser:null};
+}
+let db=loadDB();
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function seedCourses(){
+ if(db.courses.length)return;
+ let id=1;
+ grades.forEach(g=>{
+  subjectsForGrade(g.id).forEach(subject=>{
+   db.courses.push({
+    id:id++,gradeId:g.id,grade:g.name,stage:g.stage,
+    subject,title:subject+" - پایه "+g.name,
+    description:"دوره آموزشی "+subject+" ویژه پایه "+g.name,
+    lessons:[],price:0,quiz:[]
+   });
+  });
+ });
+}
+
+function lessonTemplates(subject,grade){
+ const templates={
+ "ریاضی":[
+  ["آشنایی با مفاهیم پایه","در این جلسه با مفهوم‌های اصلی ریاضی، روش فکر کردن مرحله‌به‌مرحله و اهمیت حل مسئله آشنا می‌شویم.","یک مسئله ساده از موضوع درس انتخاب کن و راه‌حل خود را مرحله‌به‌مرحله بنویس."],
+  ["تمرین و حل مسئله","برای یادگیری بهتر ریاضی باید مثال‌ها را با دقت بررسی کنیم و روش حل را توضیح دهیم. ابتدا اطلاعات مسئله را مشخص می‌کنیم و سپس راه‌حل مناسب را انتخاب می‌کنیم.","یک تمرین از کتاب درسی انتخاب کن و پاسخ خود را همراه با توضیح بنویس."]
+ ],
+ "فارسی":[
+  ["خواندن و درک متن","در این جلسه یک متن فارسی را با دقت می‌خوانیم. سپس درباره موضوع اصلی، واژه‌های مهم و پیام متن گفت‌وگو می‌کنیم.","یک متن کوتاه بخوان و موضوع اصلی آن را در چند جمله بنویس."],
+  ["واژه‌آموزی و جمله‌سازی","واژه‌های تازه را در جمله به کار می‌بریم و درباره معنی و کاربرد آن‌ها یاد می‌گیریم.","پنج واژه تازه پیدا کن و با هرکدام یک جمله بساز."]
+ ],
+ "نگارش":[
+  ["آشنایی با نوشتن","برای نوشتن یک متن خوب، ابتدا موضوع را انتخاب می‌کنیم، ایده‌ها را مرتب می‌کنیم و سپس جمله‌ها را می‌نویسیم.","درباره یک موضوع دلخواه پنج جمله مرتبط بنویس."],
+  ["ساختار یک نوشته","یک نوشته می‌تواند مقدمه، بدنه و نتیجه‌گیری داشته باشد. ترتیب مناسب ایده‌ها به خوانایی متن کمک می‌کند.","یک پاراگراف با مقدمه و نتیجه‌گیری بنویس."]
+ ],
+ "علوم تجربی":[
+  ["مشاهده و پرسش علمی","در علوم تجربی با مشاهده دقیق، طرح پرسش و بررسی شواهد تلاش می‌کنیم پدیده‌های اطراف خود را بهتر بشناسیم.","یک پدیده طبیعی را مشاهده کن و دو پرسش درباره آن بنویس."],
+  ["آزمایش و نتیجه‌گیری","در یک بررسی علمی، پرسش، پیش‌بینی، مشاهده و نتیجه‌گیری اهمیت دارند. نتیجه باید با شواهد سازگار باشد.","یک نمونه از تغییرات اطراف خود را توصیف و نتیجه‌گیری کن."]
+ ],
+ "علوم":[
+  ["مشاهده علمی","در علوم با مشاهده، پرسش و بررسی شواهد درباره جهان اطراف یاد می‌گیریم.","دو پرسش علمی درباره محیط اطراف بنویس."],
+  ["بررسی شواهد","برای رسیدن به نتیجه بهتر، داده‌ها را مقایسه و بررسی می‌کنیم.","یک مشاهده علمی را ثبت کن."]
+ ],
+ "زبان انگلیسی":[
+  ["واژگان و عبارت‌ها","یادگیری زبان با تمرین واژگان، شنیدن، خواندن و استفاده از عبارت‌ها در موقعیت‌های مختلف بهتر می‌شود.","پنج واژه جدید یادداشت کن و برای هرکدام یک جمله بساز."],
+  ["ساخت جمله","در این جلسه با ساخت جمله‌های ساده و کاربرد آن‌ها در مکالمه آشنا می‌شویم.","سه جمله ساده انگلیسی بنویس."]
+ ],
+ "عربی":[
+  ["واژگان و معنی","در این جلسه واژه‌های مهم را می‌خوانیم و معنی آن‌ها را در متن بررسی می‌کنیم.","پنج واژه را همراه با معنی بنویس."],
+  ["ساختار جمله","با اجزای جمله و روش تشخیص نقش واژه‌ها آشنا می‌شویم.","سه جمله را بخوان و واژه‌های مهم آن را مشخص کن."]
+ ],
+ "فیزیک":[
+  ["مفاهیم فیزیکی","فیزیک به بررسی پدیده‌های طبیعی و ارتباط میان کمیت‌ها می‌پردازد. برای فهم بهتر باید مفهوم‌ها و واحدها را بشناسیم.","یک کمیت فیزیکی و واحد آن را معرفی کن."],
+  ["حل مسئله","در حل مسئله ابتدا داده‌ها و خواسته را مشخص می‌کنیم، سپس رابطه مناسب را انتخاب می‌کنیم.","یک مسئله ساده مرتبط با درس را مرحله‌به‌مرحله حل کن."]
+ ],
+ "شیمی":[
+  ["مفاهیم شیمی","شیمی درباره مواد، ویژگی‌ها و تغییرات آن‌ها مطالعه می‌کند. شناخت ماده و ساختار آن از موضوع‌های پایه است.","سه ماده اطراف خود را نام ببر و یکی از ویژگی‌های آن‌ها را بنویس."],
+  ["بررسی تغییرات مواد","در این جلسه با مفهوم تغییرات مواد و تفاوت مشاهده‌ها آشنا می‌شویم.","یک تغییر فیزیکی و یک تغییر شیمیایی مثال بزن."]
+ ],
+ "زیست‌شناسی":[
+  ["آشنایی با زیست‌شناسی","زیست‌شناسی به مطالعه موجودات زنده، ساختار و فعالیت‌های آن‌ها می‌پردازد.","یک موجود زنده را انتخاب کن و سه ویژگی آن را بنویس."],
+  ["سلول و زندگی","سلول یکی از مفاهیم بنیادی زیست‌شناسی است و موجودات زنده از سلول ساخته شده‌اند.","درباره نقش سلول‌ها چند جمله بنویس."]
+ ],
+ "قرآن":[
+  ["روخوانی و توجه به معنا","در یادگیری قرآن، خواندن صحیح و توجه به معنای آیات اهمیت دارد.","یک بخش از درس را بخوان و درباره پیام آن چند جمله بنویس."],
+  ["پیام‌های قرآنی","در این جلسه درباره پیام‌های اخلاقی و آموزنده آیات گفت‌وگو می‌کنیم.","یک پیام اخلاقی از درس انتخاب کن و توضیح بده."]
+ ],
+ "مطالعات اجتماعی":[
+  ["جامعه و زندگی","مطالعات اجتماعی به شناخت جامعه، محیط، تاریخ و شیوه زندگی انسان‌ها کمک می‌کند.","یک نمونه از همکاری در جامعه را توضیح بده."],
+  ["شناخت محیط","شناخت محیط زندگی به ما کمک می‌کند مسئولانه‌تر رفتار کنیم.","درباره محیط محل زندگی خود چند جمله بنویس."]
+ ],
+ "هنر":[
+  ["خلاقیت و مشاهده","هنر راهی برای بیان ایده‌ها و احساسات است. مشاهده دقیق به تقویت خلاقیت کمک می‌کند.","یک اثر هنری ساده با موضوع دلخواه طراحی کن."],
+  ["بیان هنری","در این جلسه با روش‌های مختلف بیان ایده‌ها آشنا می‌شویم.","یک ایده هنری انتخاب و درباره آن توضیح بنویس."]
+ ],
+ "هدیه‌های آسمان":[
+  ["ارزش‌های اخلاقی","در این جلسه درباره مهربانی، احترام و مسئولیت‌پذیری گفت‌وگو می‌کنیم.","یک نمونه از رفتار مهربانانه را بنویس."],
+  ["رفتار نیک","رفتارهای خوب در خانواده و جامعه باعث بهتر شدن زندگی می‌شوند.","سه رفتار خوب را نام ببر."]
+ ],
+ "پیام‌های آسمان":[
+  ["اندیشه و اخلاق","در این جلسه درباره ارزش‌های اخلاقی و نقش آن‌ها در زندگی روزمره می‌آموزیم.","یک ارزش اخلاقی را انتخاب و توضیح بده."],
+  ["مسئولیت‌پذیری","مسئولیت‌پذیری به معنای توجه به وظایف و پیامد رفتارهاست.","یک نمونه از مسئولیت‌پذیری را شرح بده."]
+ ],
+ "دین و زندگی":[
+  ["مفاهیم و اندیشه‌ها","در این جلسه مفاهیم اصلی درس را می‌خوانیم و ارتباط آن‌ها را با زندگی بررسی می‌کنیم.","مفهوم اصلی درس را با زبان خود توضیح بده."],
+  ["تفکر و کاربرد","آموخته‌ها زمانی ارزشمندتر می‌شوند که بتوانیم آن‌ها را در زندگی به کار ببریم.","یک نمونه کاربردی از موضوع درس بنویس."]
+ ],
+ "کار و فناوری":[
+  ["مهارت و فناوری","فناوری با حل مسئله و استفاده درست از ابزارها ارتباط دارد.","یک ابزار فناورانه و کاربرد آن را معرفی کن."],
+  ["تفکر طراحی","برای حل مسئله، نیاز را شناسایی می‌کنیم و راه‌حل‌های مختلف را بررسی می‌کنیم.","یک مسئله ساده و راه‌حل پیشنهادی خود را بنویس."]
+ ],
+ "تفکر و سبک زندگی":[
+  ["شناخت و تصمیم‌گیری","تصمیم‌گیری مناسب به شناخت مسئله، بررسی انتخاب‌ها و توجه به پیامدها نیاز دارد.","یک تصمیم روزمره را با چند انتخاب ممکن بررسی کن."],
+  ["ارتباط مؤثر","گوش دادن، احترام و بیان روشن به ارتباط بهتر کمک می‌کنند.","سه ویژگی یک گفت‌وگوی خوب را بنویس."]
+ ],
+ "هندسه":[
+  ["شکل‌ها و روابط هندسی","در هندسه شکل‌ها، اندازه‌ها و رابطه میان اجزای آن‌ها را بررسی می‌کنیم.","چند شکل هندسی را نام ببر و ویژگی یکی را توضیح بده."],
+  ["استدلال هندسی","برای حل مسئله هندسی باید داده‌ها و رابطه‌های موجود را مشخص کنیم.","یک ویژگی هندسی را با مثال توضیح بده."]
+ ],
+ "آمار و احتمال":[
+  ["داده و نمودار","آمار به جمع‌آوری و بررسی داده‌ها کمک می‌کند. نمودارها نمایش داده‌ها را آسان‌تر می‌کنند.","اطلاعات یک موضوع ساده را جمع‌آوری و در جدول بنویس."],
+  ["احتمال","احتمال درباره امکان رخ دادن رویدادها صحبت می‌کند.","یک رویداد روزمره را از نظر احتمال بررسی کن."]
+ ],
+ "زمین‌شناسی":[
+  ["زمین و ساختار آن","زمین‌شناسی به شناخت مواد، ساختار و فرایندهای زمین می‌پردازد.","سه ویژگی زمین را نام ببر."],
+  ["فرایندهای زمین","فرایندهای طبیعی در شکل‌گیری و تغییر سطح زمین نقش دارند.","یک پدیده زمین‌شناسی را معرفی کن."]
+ ]
+ };
+ return templates[subject]||[
+  ["آشنایی با درس","در این جلسه با موضوع‌های اصلی درس "+subject+" آشنا می‌شویم. مطالب را با دقت بخوان و نکته‌های مهم را یادداشت کن.","سه نکته مهم از این جلسه بنویس."],
+  ["مرور و تمرین","در این جلسه آموخته‌ها را مرور می‌کنیم و تلاش می‌کنیم آن‌ها را در تمرین‌های ساده به کار ببریم.","یک تمرین مرتبط با موضوع درس انجام بده."]
+ ];
+}
+
+function seedLessonContent(){
+ db.courses.forEach(c=>{
+  if(!Array.isArray(c.lessons))c.lessons=[];
+  if(c.lessons.length===0){
+   const templates=lessonTemplates(c.subject,c.grade);
+   c.lessons=templates.map((t,i)=>({
+    id:Date.now()+c.id*10+i,
+    title:t[0],description:"جلسه آموزشی "+(i+1)+" از دوره "+c.title,
+    content:t[1],practice:t[2],video:"",note:""
+   }));
+  }
+  if(!Array.isArray(c.quiz))c.quiz=[];
+ });
+ save();
+}
+
+seedCourses();
+seedLessonContent();
+
+function setPage(html){
+ document.getElementById("app").innerHTML=html;
+ window.scrollTo(0,0);
+}
+
+function home(){
+ setPage(`
+ <section class="hero">
+  <div>
+   <span class="tag">سامانه آموزش آنلاین درسیار</span>
+   <h1>یادگیری آسان‌تر،<br>موفقیت بزرگ‌تر</h1>
+   <p>در درسیار می‌توانی درس‌های پایه تحصیلی خود را پیدا کنی، محتوای آموزشی را بخوانی و آموخته‌هایت را با تمرین و آزمون مرور کنی.</p>
+   <button class="btn gold" onclick="showGrades()">شروع یادگیری</button>
+   <button class="btn" onclick="showAllCourses()">مشاهده دوره‌ها</button>
+  </div>
+  <div class="hero-art">🎓📚✨</div>
+ </section>
+ <div class="container">
+  <section class="section">
+   <div class="section-title"><h2>مقاطع تحصیلی</h2><span class="muted">از پایه اول تا دوازدهم</span></div>
+   <div class="grid">
+    ${stageCard("ابتدایی","🌱","پایه اول تا ششم")}
+    ${stageCard("متوسطه اول","📘","پایه هفتم تا نهم")}
+    ${stageCard("متوسطه دوم","🎓","پایه دهم تا دوازدهم")}
+   </div>
+  </section>
+  <section class="section">
+   <div class="section-title"><h2>چرا درسیار؟</h2></div>
+   <div class="grid">
+    <div class="card"><div class="grade-icon">📚</div><h3>دوره‌های متنوع</h3><p class="muted">درس‌های پایه‌های مختلف در یک محیط ساده.</p></div>
+    <div class="card"><div class="grade-icon">📝</div><h3>تمرین آموزشی</h3><p class="muted">مرور مطالب و تمرین برای یادگیری بهتر.</p></div>
+    <div class="card"><div class="grade-icon">📊</div><h3>پیگیری یادگیری</h3><p class="muted">مشاهده دوره‌ها و پیشرفت در پنل کاربری.</p></div>
+   </div>
+  </section>
+ </div>`);
+}
+
+function stageCard(stage,icon,desc){
+ return `<div class="card grade-card" onclick="showStage('${stage}')">
+ <div class="grade-icon">${icon}</div><h3>${stage}</h3>
+ <p class="muted">${desc}</p><span class="tag">مشاهده پایه‌ها ←</span></div>`;
+}
+
+function showGrades(){
+ setPage(`<div class="container section">
+ <div class="section-title"><h2>پایه‌های تحصیلی</h2></div>
+ <div class="grid">${["ابتدایی","متوسطه اول","متوسطه دوم"].map(s=>stageCard(s,"📚","انتخاب پایه تحصیلی")).join("")}</div>
+ </div>`);
+}
+
+function showStage(stage){
+ const list=grades.filter(g=>g.stage===stage);
+ setPage(`<div class="container section">
+ <div class="section-title"><h2>پایه‌های ${stage}</h2><button class="btn light" onclick="showGrades()">بازگشت</button></div>
+ <div class="grid">${list.map(g=>`
+ <div class="card grade-card" onclick="showGrade(${g.id})">
+ <div class="grade-icon">📘</div><h3>${g.name}</h3>
+ <p class="muted">${grades.filter(g=>g.stage===stage).reduce((n,g)=>n+subjectsForGrade(g.id).length,0)} عنوان درس در پایه‌های این مقطع</p>
+ <span class="tag">مشاهده درس‌ها ←</span>
+ </div>`).join("")}</div>
+ </div>`);
+}
+
+function showGrade(id){
+ const g=grades.find(x=>x.id===id);
+ const courses=db.courses.filter(c=>c.gradeId===id);
+ setPage(`<div class="container section">
+ <div class="section-title"><div><h2>${g.name}</h2><p class="muted">${g.stage} | درس‌های آموزشی</p></div>
+ <button class="btn light" onclick="showStage('${g.stage}')">بازگشت</button></div>
+ <div class="grid">${courses.map(courseCard).join("")}</div>
+ </div>`);
+}
+
+function courseCard(c){
+ return `<div class="card course-card">
+ <div class="course-icon">${icons[c.subject]||"📘"}</div>
+ <span class="tag">${esc(c.grade)}</span>
+ <h3>${esc(c.subject)}</h3>
+ <p class="muted">${esc(c.description)}</p>
+ <p class="muted">📖 ${(c.lessons||[]).length} جلسه آموزشی</p>
+ <button class="btn" onclick="openCourse(${c.id})">مشاهده دوره</button>
+ </div>`;
+}
+
+function showAllCourses(){
+ setPage(`<div class="container section">
+ <div class="section-title"><div><h2>همه دوره‌ها</h2><p class="muted">دوره‌ها را بر اساس پایه و نام درس پیدا کن.</p></div></div>
+ <div class="filter-row">
+  <input class="search" id="courseSearch" placeholder="جست‌وجوی نام درس..." oninput="filterCourses()">
+  <select id="gradeFilter" onchange="filterCourses()"><option value="all">همه پایه‌ها</option>${grades.map(g=>`<option value="${g.id}">${g.name}</option>`).join("")}</select>
+ </div>
+ <div class="grid" id="courseList" style="margin-top:20px">${db.courses.map(courseCard).join("")}</div>
+ </div>`);
+}
+
+function filterCourses(){
+ const search=(document.getElementById("courseSearch")?.value||"").trim().toLowerCase();
+ const grade=document.getElementById("gradeFilter")?.value||"all";
+ const list=db.courses.filter(c=>(grade==="all"||String(c.gradeId)===grade) &&
+  (c.subject+" "+c.grade+" "+c.title).toLowerCase().includes(search));
+ document.getElementById("courseList").innerHTML=list.length?list.map(courseCard).join(""):'<div class="empty">دوره‌ای با این مشخصات پیدا نشد.</div>';
+}
+
+function getStudent(){
+ if(!db.currentUser)return null;
+ return db.users.find(u=>u.id===db.currentUser.id)||null;
+}
+function courseProgress(user,c){
+ const done=(user?.completedLessons?.[c.id]||[]).length;
+ return {done,total:c.lessons.length,pct:c.lessons.length?Math.round(done/c.lessons.length*100):0};
+}
+function openCourse(id){
+ const c=db.courses.find(x=>x.id===id);if(!c)return;
+ const user=getStudent();
+ const joined=user&&(user.enrolled||[]).includes(id);
+ const progress=courseProgress(user,c);
+ const completed=user?.completedLessons?.[c.id]||[];
+ const lastResult=(user?.quizResults||[]).filter(r=>r.courseId===id).slice(-1)[0];
+ setPage(`<div class="container section">
+ <div class="panel">
+  <span class="tag">${esc(c.grade)} | ${esc(c.stage)}</span><h2>${esc(c.title)}</h2>
+  <p class="muted">${esc(c.description)}</p><p>📚 ${(c.lessons||[]).length} جلسه آموزشی</p>
+  ${joined?`<div class="success">این دوره در فهرست دوره‌های توست.</div><p><b>پیشرفت دوره: ${progress.pct}%</b> (${progress.done} از ${progress.total} جلسه)</p><div class="progress-track"><div class="progress-fill" style="width:${progress.pct}%"></div></div>`:''}
+  ${user?`<button class="btn" onclick="enroll(${c.id})">${joined?"دوره در فهرست من است":"افزودن به دوره‌های من"}</button>`:`<button class="btn" onclick="auth()">ورود آزمایشی برای ثبت‌نام</button>`}
+ </div>
+ <div class="section-title"><div><h2>جلسات آموزشی</h2><p class="muted">محتوا و تمرین‌های متناسب با ${esc(c.grade)}</p></div></div>
+ ${c.lessons.map((l,i)=>`<div class="lesson">
+  <span class="tag">جلسه ${i+1}</span>${completed.includes(l.id)?'<span class="tag">✓ تکمیل‌شده</span>':''}
+  <h3>${esc(l.title)}</h3><p class="muted">${esc(l.description||"")}</p>
+  <div class="lesson-content">${esc(l.content||"محتوایی برای این جلسه ثبت نشده است.")}</div>
+  ${l.practice?`<div class="notice"><b>تمرین پیشنهادی:</b><br>${esc(l.practice)}</div>`:""}
+  ${l.video?`<p><a href="${esc(l.video)}" target="_blank" rel="noopener">▶ مشاهده ویدئوی آموزشی</a></p>`:""}
+  ${l.note?`<p><a href="${esc(l.note)}" target="_blank" rel="noopener">📎 مشاهده جزوه یا فایل آموزشی</a></p>`:""}
+  ${user?`<button class="btn small ${completed.includes(l.id)?'light':''}" onclick="toggleLessonDone(${c.id},${l.id})">${completed.includes(l.id)?'لغو تکمیل جلسه':'علامت‌گذاری به‌عنوان انجام‌شده'}</button>`:''}
+ </div>`).join("")}
+ <div class="panel"><h3>آزمون ویژه ${esc(c.grade)} | ${esc(c.subject)}</h3>
+ <p class="muted">سطح و موضوع پرسش‌ها با پایه و درس همین دوره تنظیم می‌شود. پرسش‌ها تمرینی‌اند و لزوماً عین کتاب درسی نیستند.</p>
+ ${lastResult?`<p class="muted">آخرین نتیجه: ${lastResult.score} از ${lastResult.total} (${lastResult.percent}٪)</p>`:''}
+ <button class="btn" onclick="startQuiz(${c.id})">شروع آزمون دوره</button></div>
+ <button class="btn light" onclick="showGrade(${c.gradeId})">بازگشت به درس‌های ${esc(c.grade)}</button>
+ </div>`);
+}
+function toggleLessonDone(courseId,lessonId){
+ const u=getStudent();if(!u){auth();return;}
+ if(!u.completedLessons)u.completedLessons={};
+ if(!u.completedLessons[courseId])u.completedLessons[courseId]=[];
+ const a=u.completedLessons[courseId];
+ u.completedLessons[courseId]=a.includes(lessonId)?a.filter(x=>x!==lessonId):[...a,lessonId];
+ db.currentUser=u;save();openCourse(courseId);
+}
+
+function enroll(id){
+ if(!db.currentUser){auth();return;}
+ let user=db.users.find(u=>u.id===db.currentUser.id);
+ if(!user.enrolled)user.enrolled=[];
+ if(!user.enrolled.includes(id))user.enrolled.push(id);
+ db.currentUser=user;save();openCourse(id);
+}
+
+function auth(){
+ document.getElementById("modal").classList.remove("hidden");
+ document.getElementById("modal").innerHTML=`
+ <div class="modal"><div class="modal-box">
+ <button class="close" onclick="closeModal()">✕</button>
+ <h2>ورود یا ثبت‌نام</h2>
+ <p class="muted">برای استفاده آزمایشی از پنل درسیار وارد شو.</p>
+ <label>نام و نام خانوادگی</label><input id="authName" placeholder="نام شما">
+ <label>ایمیل</label><input id="authEmail" type="email" placeholder="example@email.com">
+ <label>رمز آزمایشی</label><input id="authPass" type="password" placeholder="رمز دلخواه آزمایشی">
+ <button class="btn" style="width:100%" onclick="login()">ورود / ثبت‌نام</button>
+ <p class="muted">این ورود فقط نمایشی و مخصوص همین مرورگر است. از رمز واقعی خود استفاده نکن.</p>
+ </div></div>`;
+}
+function closeModal(){
+ document.getElementById("modal").classList.add("hidden");
+ document.getElementById("modal").innerHTML="";
+}
+function login(){
+ const name=document.getElementById("authName").value.trim();
+ const email=document.getElementById("authEmail").value.trim().toLowerCase();
+ const pass=document.getElementById("authPass").value;
+ if(!name||!email||!pass){alert("همه فیلدها را تکمیل کن.");return;}
+ let user=db.users.find(u=>u.email===email);
+ if(!user){
+  user={id:Date.now(),name,email,pass,role:"student",enrolled:[],gradeId:null,completedLessons:{},quizResults:[]};
+  db.users.push(user);
+ }else if(user.pass!==pass){
+  alert("رمز واردشده با اطلاعات آزمایشی ثبت‌شده مطابقت ندارد.");return;
+ }
+ db.currentUser=user;save();closeModal();dashboard();
+}
+
+function dashboard(){
+ if(!db.currentUser){auth();return;}
+ const u=getStudent();if(!u){db.currentUser=null;save();home();return;}
+ db.currentUser=u;if(u.role==="admin"){adminPanel();return;}
+ const enrolled=(u.enrolled||[]).map(id=>db.courses.find(c=>c.id===id)).filter(Boolean);
+ const results=u.quizResults||[];
+ const avg=results.length?Math.round(results.reduce((n,r)=>n+r.percent,0)/results.length):0;
+ setPage(`<div class="container section"><div class="section-title"><div><h2>پنل دانش‌آموز</h2><p class="muted">خوش آمدی ${esc(u.name)}</p></div><button class="btn danger small" onclick="logout()">خروج</button></div>
+ <div class="panel"><h3>پایه تحصیلی من</h3><p class="muted">با انتخاب پایه، دوره‌های پیشنهادی همان پایه را سریع‌تر پیدا می‌کنی.</p>
+ <select id="studentGrade">${grades.map(g=>`<option value="${g.id}" ${Number(u.gradeId)===g.id?'selected':''}>${g.name}</option>`).join("")}</select>
+ <button class="btn small" onclick="saveStudentGrade()">ذخیره پایه</button> <button class="btn small light" onclick="showStudentGrade()">دیدن دوره‌های پایه من</button></div>
+ <div class="stats"><div class="stat"><strong>${enrolled.length}</strong><span>دوره‌های من</span></div><div class="stat"><strong>${results.length}</strong><span>آزمون‌های انجام‌شده</span></div><div class="stat"><strong>${avg}٪</strong><span>میانگین آزمون‌ها</span></div></div>
+ <div class="section-title"><h2>دوره‌های ثبت‌نام‌شده</h2></div>
+ <div class="grid">${enrolled.length?enrolled.map(c=>{const p=courseProgress(u,c);return `<div class="card"><span class="tag">${esc(c.grade)}</span><h3>${esc(c.subject)}</h3><p class="muted">پیشرفت: ${p.pct}% (${p.done}/${p.total} جلسه)</p><div class="progress-track"><div class="progress-fill" style="width:${p.pct}%"></div></div><button class="btn" onclick="openCourse(${c.id})">ادامه یادگیری</button></div>`}).join(""):'<div class="empty">هنوز در دوره‌ای ثبت‌نام نکرده‌ای.</div>'}</div>
+ <div class="panel"><h3>نتایج اخیر آزمون‌ها</h3>${results.slice(-5).reverse().map(r=>`<div class="lesson"><b>${esc(r.courseTitle)}</b><p class="muted">${esc(r.grade)} | ${r.score} از ${r.total} پاسخ درست | ${r.percent}٪</p></div>`).join("")||'<p class="muted">هنوز آزمونی انجام نداده‌ای.</p>'}</div>
+ <div class="panel"><h3>دسترسی سریع</h3><button class="btn" onclick="showAllCourses()">مشاهده همه دوره‌ها</button></div></div>`);
+}
+function saveStudentGrade(){const u=getStudent();if(!u)return;u.gradeId=Number(document.getElementById('studentGrade').value);db.currentUser=u;save();dashboard();}
+function showStudentGrade(){const u=getStudent();if(!u?.gradeId){alert('ابتدا پایه تحصیلی‌ات را انتخاب و ذخیره کن.');return;}showGrade(Number(u.gradeId));}
+
+function logout(){
+ db.currentUser=null;save();home();
+}
+
+function adminPanel(){
+ setPage(`<div class="container section">
+ <div class="section-title"><div><h2>پنل مدیریت درسیار</h2><p class="muted">مدیریت دوره‌ها و محتوای آموزشی</p></div>
+ <button class="btn danger small" onclick="logout()">خروج</button></div>
+ <div class="stats">
+ <div class="stat"><strong>${db.courses.length}</strong><span>دوره‌ها</span></div>
+ <div class="stat"><strong>${db.users.length}</strong><span>کاربران</span></div>
+ <div class="stat"><strong>${db.courses.reduce((n,c)=>n+c.lessons.length,0)}</strong><span>جلسات آموزشی</span></div>
+ </div>
+ <div class="panel">
+ <h3>افزودن دوره جدید</h3>
+ <div class="form-grid">
+  <div><label>پایه</label><select id="newGrade">${grades.map(g=>`<option value="${g.id}">${g.name}</option>`).join("")}</select></div>
+  <div><label>نام درس</label><input id="newSubject" placeholder="مثلاً ریاضی"></div>
+ </div>
+ <label>توضیحات دوره</label><textarea id="newDesc" placeholder="توضیحات دوره..."></textarea>
+ <button class="btn" onclick="addCourse()">ثبت دوره جدید</button>
+ </div>
+ <div class="panel">
+ <h3>افزودن جلسه آموزشی</h3>
+ <label>انتخاب دوره</label>
+ <select id="lessonCourse">${db.courses.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select>
+ <label>عنوان جلسه</label><input id="lessonTitle" placeholder="عنوان جلسه">
+ <label>توضیحات کوتاه</label><input id="lessonDesc" placeholder="توضیحات جلسه">
+ <label>متن آموزشی</label><textarea id="lessonContent" placeholder="متن کامل محتوای آموزشی..."></textarea>
+ <label>تمرین پیشنهادی</label><textarea id="lessonPractice" placeholder="تمرین جلسه..."></textarea>
+ <label>لینک ویدئو (اختیاری)</label><input id="lessonVideo" placeholder="https://...">
+ <label>لینک جزوه (اختیاری)</label><input id="lessonNote" placeholder="https://...">
+ <button class="btn" onclick="addLesson()">افزودن جلسه</button>
+ </div>
+ <div class="panel">
+ <h3>فهرست دوره‌ها</h3>
+ <input class="search" id="adminSearch" placeholder="جست‌وجوی دوره..." oninput="filterAdminCourses()">
+ <div id="adminCourseList">${adminCourseRows()}</div>
+ </div>
+ <div class="panel">
+ <h3>کاربران</h3>
+ ${db.users.map(u=>`<div class="lesson"><b>${esc(u.name)}</b> <span class="tag">${esc(u.role)}</span><p class="muted">${esc(u.email)}</p></div>`).join("")||"هنوز کاربری ثبت نشده است."}
+ </div>
+ </div>`);
+}
+
+function adminCourseRows(){
+ return db.courses.map(c=>`
+ <div class="lesson admin-course" data-search="${esc((c.title+" "+c.grade).toLowerCase())}">
+ <b>${esc(c.title)}</b>
+ <p class="muted">${esc(c.grade)} | ${c.lessons.length} جلسه</p>
+ <div class="lesson-actions">
+ <button class="btn small" onclick="openCourse(${c.id})">مشاهده</button>
+ <button class="btn small light" onclick="editCourse(${c.id})">ویرایش توضیحات</button>
+ <button class="btn small danger" onclick="deleteCourse(${c.id})">حذف دوره</button>
+ </div>
+ <div>${c.lessons.map((l,i)=>`
+ <div class="lesson">
+ <b>جلسه ${i+1}: ${esc(l.title)}</b>
+ <div class="lesson-actions">
+ <button class="btn small light" onclick="editLesson(${c.id},${l.id})">ویرایش جلسه</button>
+ <button class="btn small danger" onclick="deleteLesson(${c.id},${l.id})">حذف جلسه</button>
+ </div></div>`).join("")}</div>
+ </div>`).join("");
+}
+
+function filterAdminCourses(){
+ const q=document.getElementById("adminSearch").value.toLowerCase();
+ document.querySelectorAll(".admin-course").forEach(el=>{
+  el.classList.toggle("hidden",!el.dataset.search.includes(q));
+ });
+}
+
+function addCourse(){
+ const gradeId=Number(document.getElementById("newGrade").value);
+ const g=grades.find(x=>x.id===gradeId);
+ const subject=document.getElementById("newSubject").value.trim();
+ const description=document.getElementById("newDesc").value.trim();
+ if(!subject){alert("نام درس را وارد کن.");return;}
+ const c={
+  id:Date.now(),gradeId,grade:g.name,stage:g.stage,subject,
+  title:subject+" - پایه "+g.name,
+  description:description||"دوره آموزشی "+subject,
+  lessons:lessonTemplates(subject,g.name).map((t,i)=>({
+   id:Date.now()+i,title:t[0],description:"جلسه آموزشی",
+   content:t[1],practice:t[2],video:"",note:""
+  })),price:0,quiz:[]
+ };
+ db.courses.push(c);save();adminPanel();
+}
+
+function addLesson(){
+ const id=Number(document.getElementById("lessonCourse").value);
+ const c=db.courses.find(x=>x.id===id);
+ const title=document.getElementById("lessonTitle").value.trim();
+ const content=document.getElementById("lessonContent").value.trim();
+ if(!c||!title||!content){alert("عنوان و متن آموزشی را وارد کن.");return;}
+ c.lessons.push({
+  id:Date.now(),title,
+  description:document.getElementById("lessonDesc").value,
+  content,
+  practice:document.getElementById("lessonPractice").value,
+  video:document.getElementById("lessonVideo").value,
+  note:document.getElementById("lessonNote").value
+ });
+ save();adminPanel();alert("جلسه با موفقیت اضافه شد.");
+}
+
+function editCourse(id){
+ const c=db.courses.find(x=>x.id===id);
+ const value=prompt("توضیحات جدید دوره:",c.description);
+ if(value!==null){c.description=value;save();adminPanel();}
+}
+
+function editLesson(courseId,lessonId){
+ const c=db.courses.find(x=>x.id===courseId);
+ const l=c.lessons.find(x=>x.id===lessonId);
+ const title=prompt("عنوان جلسه:",l.title);
+ if(title===null)return;
+ const content=prompt("متن آموزشی:",l.content);
+ if(content===null)return;
+ const practice=prompt("تمرین پیشنهادی:",l.practice||"");
+ if(practice===null)return;
+ l.title=title;l.content=content;l.practice=practice;
+ save();adminPanel();
+}
+
+function deleteLesson(courseId,lessonId){
+ if(!confirm("این جلسه حذف شود؟"))return;
+ const c=db.courses.find(x=>x.id===courseId);
+ c.lessons=c.lessons.filter(l=>l.id!==lessonId);
+ save();adminPanel();
+}
+
+function deleteCourse(id){
+ if(!confirm("این دوره و جلسات آن حذف شوند؟"))return;
+ db.courses=db.courses.filter(c=>c.id!==id);
+ db.users.forEach(u=>u.enrolled=(u.enrolled||[]).filter(x=>x!==id));
+ save();adminPanel();
+}
+
+function quizBank(subject,gradeId){
+ const level=gradeId<=6?'ابتدایی':gradeId<=9?'متوسطه اول':'متوسطه دوم';
+ const banks={
+  "ریاضی": gradeId<=6?[
+   {q:"حاصل ۷ + ۵ کدام است؟",a:["۱۰","۱۲","۱۳","۱۴"],correct:1,why:"۷ را با ۵ جمع می‌کنیم؛ حاصل ۱۲ است."},
+   {q:"کدام عدد زوج است؟",a:["۹","۱۳","۱۶","۲۱"],correct:2,why:"عدد زوج بر ۲ بخش‌پذیر است."},
+   {q:"نصف ۲۰ چند می‌شود؟",a:["۵","۸","۱۰","۱۲"],correct:2,why:"۲۰ تقسیم بر ۲ برابر ۱۰ است."},
+   {q:"محیط مربع با ضلع ۳ سانتی‌متر چقدر است؟",a:["۶","۹","۱۲","۱۵"],correct:2,why:"محیط مربع چهار برابر اندازه ضلع است."}
+  ]:gradeId<=9?[
+   {q:"اگر x + 4 = 9 باشد، x چند است؟",a:["۳","۴","۵","۱۳"],correct:2,why:"با کم کردن ۴ از دو طرف، x برابر ۵ می‌شود."},
+   {q:"مجموع زاویه‌های داخلی مثلث چند درجه است؟",a:["۹۰","۱۸۰","۲۷۰","۳۶۰"],correct:1,why:"مجموع زاویه‌های داخلی هر مثلث ۱۸۰ درجه است."},
+   {q:"حاصل ۳² + ۴² کدام است؟",a:["۱۲","۲۵","۴۹","۱۴"],correct:1,why:"۹ + ۱۶ برابر ۲۵ است."},
+   {q:"کدام عدد اول است؟",a:["۱۵","۲۱","۲۹","۳۳"],correct:2,why:"۲۹ فقط بر ۱ و خودش بخش‌پذیر است."}
+  ]:[
+   {q:"ریشه‌های معادله x² - ۵x + ۶ = ۰ کدام‌اند؟",a:["۱ و ۶","۲ و ۳","۳ و ۴","۱ و ۵"],correct:1,why:"عبارت به صورت (x-۲)(x-۳) تجزیه می‌شود."},
+   {q:"مشتق تابع f(x)=x² کدام است؟",a:["x","۲x","x³","۲"],correct:1,why:"با استفاده از قاعده توان، مشتق x² برابر ۲x است."},
+   {q:"شیب خط y=۳x+۲ چقدر است؟",a:["۲","۳","۵","۱"],correct:1,why:"در فرم y=mx+b، ضریب x همان شیب m است."},
+   {q:"احتمال آمدن عدد زوج در پرتاب یک تاس سالم چقدر است؟",a:["۱/۶","۱/۳","۱/۲","۲/۳"],correct:2,why:"سه حالت از شش حالت ممکن زوج‌اند؛ پس احتمال ۱/۲ است."}
+  ],
+  "فارسی":[
+   {q:"کدام گزینه یک جمله کامل است؟",a:["درخت بلند و سبز","دانش‌آموز کتاب را خواند.","کتاب روی میز","هوای بسیار پاک"],correct:1,why:"این عبارت دارای نهاد و گزاره و معنای کامل است."},
+   {q:"مترادف واژه «آغاز» کدام است؟",a:["پایان","شروع","میانه","وقفه"],correct:1,why:"آغاز و شروع هم‌معنی‌اند."},
+   {q:"کدام گزینه نشانه پرسش دارد؟",a:["!","؟","،","؛"],correct:1,why:"برای پایان جمله پرسشی از علامت سؤال استفاده می‌شود."}
+  ],
+  "نگارش":[
+   {q:"کدام بخش معمولاً موضوع نوشته را معرفی می‌کند؟",a:["مقدمه","نتیجه‌گیری","پانوشت","عنوان فرعی"],correct:0,why:"مقدمه خواننده را با موضوع نوشته آشنا می‌کند."},
+   {q:"کدام ویژگی به پیوستگی متن کمک می‌کند؟",a:["جمله‌های نامرتبط","ترتیب منطقی ایده‌ها","تکرار بی‌هدف","حذف نشانه‌گذاری"],correct:1,why:"ترتیب منطقی ایده‌ها باعث انسجام متن می‌شود."}
+  ],
+  "علوم تجربی":[
+   {q:"کدام مورد یک مشاهده علمی است؟",a:["فکر می‌کنم هوا سرد است","دماسنج ۱۸ درجه را نشان می‌دهد","حتماً باران می‌آید","این بهترین روز است"],correct:1,why:"مشاهده علمی باید بر داده یا ابزار قابل بررسی تکیه کند."},
+   {q:"در یک بررسی علمی، پس از جمع‌آوری داده‌ها چه کاری مفید است؟",a:["نادیده گرفتن داده‌ها","تحلیل و مقایسه داده‌ها","تغییر نتیجه دلخواه","حذف همه مشاهدات"],correct:1,why:"داده‌ها باید بررسی شوند تا نتیجه بر شواهد استوار باشد."},
+   {q:"کدام منبع انرژی تجدیدپذیر است؟",a:["زغال‌سنگ","نفت","انرژی خورشیدی","گاز طبیعی"],correct:2,why:"انرژی خورشیدی به طور طبیعی پیوسته در دسترس قرار می‌گیرد."}
+  ],
+  "علوم":[
+   {q:"کدام کار به بررسی علمی کمک می‌کند؟",a:["مشاهده دقیق","حدس بدون شواهد","نادیده گرفتن نتیجه","تغییر داده‌ها"],correct:0,why:"مشاهده دقیق یکی از پایه‌های بررسی علمی است."},
+   {q:"کدام مورد برای رشد گیاه معمولاً ضروری است؟",a:["نور مناسب","صدای بلند","پلاستیک","فلز"],correct:0,why:"گیاهان برای فتوسنتز به نور نیاز دارند."}
+  ],
+  "زبان انگلیسی":[
+   {q:"معنی واژه book چیست؟",a:["مداد","کتاب","میز","پنجره"],correct:1,why:"Book به معنی کتاب است."},
+   {q:"کدام گزینه ضمیر اول‌شخص مفرد است؟",a:["He","They","I","We"],correct:2,why:"I به معنی من است."},
+   {q:"جای خالی را کامل کن: She ... a student.",a:["am","is","are","be"],correct:1,why:"برای فاعل سوم‌شخص مفرد از is استفاده می‌شود."}
+  ],
+  "عربی":[
+   {q:"معنی «کتاب» چیست؟",a:["درخت","کتاب","خانه","دانش‌آموز"],correct:1,why:"کتاب در عربی و فارسی هم‌معنی است."},
+   {q:"«أنا» به چه معناست؟",a:["من","تو","او","ما"],correct:0,why:"أنا ضمیر اول‌شخص مفرد است."}
+  ],
+  "فیزیک":[
+   {q:"یکای اندازه‌گیری نیرو در SI چیست؟",a:["ژول","نیوتون","وات","متر"],correct:1,why:"یکای نیرو نیوتون است."},
+   {q:"سرعت متوسط از تقسیم کدام دو کمیت به دست می‌آید؟",a:["زمان بر مسافت","مسافت بر زمان","جرم بر حجم","نیرو بر سطح"],correct:1,why:"سرعت متوسط برابر مسافت طی‌شده تقسیم بر زمان است."}
+  ],
+  "شیمی":[
+   {q:"نماد شیمیایی اکسیژن کدام است؟",a:["O","Ox","Og","C"],correct:0,why:"نماد عنصر اکسیژن O است."},
+   {q:"آب خالص از چه عناصری تشکیل شده است؟",a:["هیدروژن و اکسیژن","کربن و اکسیژن","سدیم و کلر","آهن و گوگرد"],correct:0,why:"فرمول آب H₂O است."}
+  ],
+  "زیست‌شناسی":[
+   {q:"واحد بنیادی ساختار و عملکرد جانداران چیست؟",a:["بافت","اندام","سلول","دستگاه"],correct:2,why:"سلول واحد بنیادی ساختار و عملکرد جانداران است."},
+   {q:"کدام اندامک در فتوسنتز نقش اصلی دارد؟",a:["میتوکندری","کلروپلاست","هسته","ریبوزوم"],correct:1,why:"فتوسنتز در کلروپلاست انجام می‌شود."}
+  ],
+  "قرآن":[
+   {q:"هنگام خواندن متن قرآنی، کدام کار مناسب‌تر است؟",a:["بی‌توجهی به معنا","خواندن دقیق و توجه به معنا","عجله در خواندن","نادیده گرفتن نشانه‌ها"],correct:1,why:"خواندن دقیق همراه با توجه به معنا به فهم بهتر کمک می‌کند."}
+  ],
+  "مطالعات اجتماعی":[
+   {q:"کدام رفتار به زندگی اجتماعی بهتر کمک می‌کند؟",a:["همکاری و احترام","بی‌توجهی به دیگران","قانون‌گریزی","خودخواهی"],correct:0,why:"همکاری و احترام از پایه‌های زندگی اجتماعی هستند."}
+  ]
+ };
+ const extraBanks={
+  "ریاضی": gradeId<=6?[
+   {q:"حاصل ۸ × ۷ کدام است؟",a:["۵۴","۵۶","۶۴","۴۸"],correct:1,why:"۸ گروه ۷تایی برابر ۵۶ است."},
+   {q:"کسر ۲/۴ با کدام کسر برابر است؟",a:["۱/۲","۱/۳","۳/۴","۲/۳"],correct:0,why:"با تقسیم صورت و مخرج بر ۲، کسر ۱/۲ به دست می‌آید."},
+   {q:"مساحت مستطیل با طول ۶ و عرض ۳ چند واحد مربع است؟",a:["۹","۱۸","۲۴","۱۲"],correct:1,why:"مساحت مستطیل از ضرب طول در عرض به دست می‌آید: ۶×۳=۱۸."},
+   {q:"عدد ۳۵ به کدام نزدیک‌تر است؟",a:["۳۰","۴۰","۲۰","۵۰"],correct:0,why:"فاصلهٔ ۳۵ تا ۳۰ و ۴۰ برابر است؛ در گرد کردن به دهگان، معمولاً ۴۰ انتخاب می‌شود.",correct:1}
+  ]:gradeId<=9?[
+   {q:"اگر ۳x=۲۱ باشد، x چند است؟",a:["۶","۷","۸","۹"],correct:1,why:"دو طرف معادله را بر ۳ تقسیم می‌کنیم؛ x=۷."},
+   {q:"حاصل ۲(۳+۴) کدام است؟",a:["۱۰","۱۲","۱۴","۱۶"],correct:2,why:"ابتدا داخل پرانتز ۷ می‌شود و سپس ۲×۷=۱۴."},
+   {q:"شیب خطی که با افزایش ۲ واحد در x، مقدار y آن ۶ واحد زیاد می‌شود چقدر است؟",a:["۲","۳","۴","۶"],correct:1,why:"شیب برابر تغییرات y تقسیم بر تغییرات x است: ۶÷۲=۳."},
+   {q:"مجموع زاویه‌های داخلی چهارضلعی چند درجه است؟",a:["۱۸۰","۲۷۰","۳۶۰","۹۰"],correct:2,why:"مجموع زاویه‌های داخلی هر چهارضلعی ۳۶۰ درجه است."}
+  ]:[
+   {q:"اگر f(x)=۳x−۲ باشد، f(۴) چند است؟",a:["۸","۱۰","۱۲","۱۴"],correct:1,why:"با جای‌گذاری x=۴ داریم ۳×۴−۲=۱۰."},
+   {q:"حاصل (x+۲)(x+۳) کدام است؟",a:["x²+۵x+۶","x²+۶","x²+۵","x²+۶x+۵"],correct:0,why:"با ضرب جمله‌ها: x²+۳x+۲x+۶=x²+۵x+۶."},
+   {q:"احتمال رخداد قطعی برابر کدام است؟",a:["۰","۱/۲","۱","۱/۴"],correct:2,why:"احتمال رخداد قطعی برابر ۱ یا ۱۰۰ درصد است."},
+   {q:"مشتق تابع f(x)=۵x کدام است؟",a:["x","۵","۵x²","۰"],correct:1,why:"مشتق تابع خطی ax برابر a است؛ بنابراین مشتق ۵x برابر ۵ است."}
+  ],
+  "فارسی":[
+   {q:"در جملهٔ «دانش‌آموزان با دقت نوشتند»، نهاد کدام است؟",a:["با دقت","نوشتند","دانش‌آموزان","جمله"],correct:2,why:"نهاد دربارهٔ آنچه خبر می‌دهیم است؛ اینجا دانش‌آموزان."},
+   {q:"متضاد واژهٔ «آشکار» کدام است؟",a:["روشن","پیدا","پنهان","نمایان"],correct:2,why:"آشکار و پنهان متضادند."},
+   {q:"کدام گزینه صفت است؟",a:["زیبا","دویدن","کتاب","نوشت"],correct:0,why:"زیبا ویژگی اسم را بیان می‌کند و صفت است."},
+   {q:"کدام نشانه برای جدا کردن عبارت‌های هم‌پایه به کار می‌رود؟",a:["ویرگول ،","نقطه .","علامت سؤال ؟","گیومه «»"],correct:0,why:"ویرگول برای مکث کوتاه و جداکردن بخش‌های هم‌پایه کاربرد دارد."}
+  ],
+  "نگارش":[
+   {q:"کدام گزینه برای آغاز یک بند مناسب‌تر است؟",a:["جمله‌ای مرتبط با موضوع اصلی","موضوعی کاملاً بی‌ربط","تکرار نتیجه‌گیری","فهرست منابع بدون مقدمه"],correct:0,why:"جملهٔ آغازین باید موضوع اصلی بند را معرفی کند."},
+   {q:"بازبینی نوشته بیشتر برای چیست؟",a:["پیدا کردن و اصلاح خطاها","افزایش بی‌دلیل حجم متن","حذف همه نشانه‌ها","تغییر موضوع نوشته"],correct:0,why:"بازبینی به اصلاح املا، نشانه‌گذاری و انسجام متن کمک می‌کند."},
+   {q:"کدام ویژگی به انسجام نوشته کمک می‌کند؟",a:["ترتیب منطقی بندها","پرش ناگهانی بین موضوع‌ها","تکرار بی‌هدف","جمله‌های ناقص"],correct:0,why:"ترتیب منطقی باعث پیوستگی اندیشه‌ها می‌شود."}
+  ],
+  "علوم تجربی":[
+   {q:"کدام وسیله برای اندازه‌گیری دما به کار می‌رود؟",a:["ترازو","دماسنج","خط‌کش","زمان‌سنج"],correct:1,why:"دماسنج برای اندازه‌گیری دماست."},
+   {q:"کدام حالت ماده شکل و حجم معین دارد؟",a:["گاز","مایع","جامد","بخار"],correct:2,why:"جامد شکل و حجم معین دارد."},
+   {q:"گیاهان در فرایند فتوسنتز عمدتاً چه چیزی آزاد می‌کنند؟",a:["اکسیژن","نیتروژن","هیدروژن","متان"],correct:0,why:"در فتوسنتز، گیاهان اکسیژن آزاد می‌کنند."},
+   {q:"کدام گزینه یک منبع انرژی تجدیدناپذیر است؟",a:["باد","خورشید","نفت","جریان آب"],correct:2,why:"نفت در مقیاس زمانی انسانی به‌سرعت جایگزین نمی‌شود."}
+  ],
+  "علوم":[
+   {q:"کدام اندام وظیفهٔ پمپاژ خون را بر عهده دارد؟",a:["ریه","قلب","معده","کلیه"],correct:1,why:"قلب با انقباض‌های خود خون را در بدن به گردش درمی‌آورد."},
+   {q:"کدام مورد برای تشکیل سایه لازم است؟",a:["منبع نور و جسم کدر","فقط آب","فقط صدا","آینه و آهنربا"],correct:0,why:"جسم کدر بخشی از نور را مسدود می‌کند و سایه شکل می‌گیرد."},
+   {q:"آب در دمای معمولی اتاق معمولاً در چه حالتی است؟",a:["جامد","مایع","گاز","پلاسما"],correct:1,why:"در شرایط معمول اتاق، آب مایع است."}
+  ],
+  "زبان انگلیسی":[
+   {q:"گزینهٔ درست را کامل کن: They ___ happy.",a:["am","is","are","be"],correct:2,why:"برای فاعل they از فعل are استفاده می‌شود."},
+   {q:"متضاد واژهٔ big کدام است؟",a:["large","small","tall","long"],correct:1,why:"small به معنی کوچک و متضاد big است."},
+   {q:"معنی واژهٔ teacher چیست؟",a:["دانش‌آموز","پزشک","معلم","دوست"],correct:2,why:"Teacher به معنی معلم است."},
+   {q:"کدام ضمیر به معنی «آن‌ها» است؟",a:["We","They","She","I"],correct:1,why:"They ضمیر سوم‌شخص جمع و به معنی آن‌هاست."}
+  ],
+  "عربی":[
+   {q:"معنی «مدرسة» کدام است؟",a:["مدرسه","خانه","کتاب","باغ"],correct:0,why:"مدرسة به معنی مدرسه است."},
+   {q:"«نحن» به چه معناست؟",a:["من","تو","ما","آن‌ها"],correct:2,why:"نحن ضمیر اول‌شخص جمع است."},
+   {q:"جمع «طالب» کدام است؟",a:["طالبة","طلاب","کتاب","مدرسة"],correct:1,why:"طلاب جمع مکسر واژهٔ طالب است."}
+  ],
+  "قرآن":[
+   {q:"هنگام تلاوت قرآن کدام رفتار مناسب‌تر است؟",a:["شتاب‌زدگی","رعایت آداب تلاوت و توجه به معنا","گفت‌وگو با دیگران","بی‌توجهی به متن"],correct:1,why:"توجه، احترام و دقت به فهم بهتر آیات کمک می‌کند."},
+   {q:"برای فهم بهتر پیام یک آیه چه کاری مفید است؟",a:["توجه به ترجمه و توضیح معتبر","حدس بدون مطالعه","نادیده گرفتن واژه‌ها","حفظ صدا بدون توجه"],correct:0,why:"بررسی ترجمه و توضیح معتبر به درک پیام آیه کمک می‌کند."}
+  ],
+  "مطالعات اجتماعی":[
+   {q:"کدام گزینه نمونه‌ای از همکاری اجتماعی است؟",a:["تقسیم مسئولیت در کار گروهی","نادیده گرفتن دیگران","رعایت نکردن قانون","خودداری از کمک"],correct:0,why:"تقسیم مسئولیت و مشارکت نمونه‌ای از همکاری است."},
+   {q:"چرا وجود قانون در جامعه اهمیت دارد؟",a:["برای ایجاد نظم و حفظ حقوق افراد","برای حذف همکاری","برای افزایش بی‌نظمی","برای نادیده گرفتن حقوق"],correct:0,why:"قانون به تنظیم روابط و حفظ حقوق افراد کمک می‌کند."},
+   {q:"کدام مورد از منابع طبیعی است؟",a:["جنگل","ماشین","دفتر","رایانه"],correct:0,why:"جنگل منبع طبیعی است و باید از آن حفاظت شود."}
+  ],
+  "فیزیک":[
+   {q:"یکای اندازه‌گیری انرژی در SI چیست؟",a:["نیوتون","ژول","متر","ثانیه"],correct:1,why:"ژول یکای انرژی در دستگاه SI است."},
+   {q:"اگر مسافت ۱۰۰ متر در ۲۰ ثانیه طی شود، تندی متوسط چند متر بر ثانیه است؟",a:["۲","۵","۱۰","۲۰"],correct:1,why:"تندی متوسط برابر ۱۰۰÷۲۰=۵ متر بر ثانیه است."},
+   {q:"کدام وسیله برای اندازه‌گیری شدت جریان الکتریکی به کار می‌رود؟",a:["ولت‌سنج","آمپرسنج","دماسنج","ترازو"],correct:1,why:"آمپرسنج شدت جریان الکتریکی را اندازه می‌گیرد."}
+  ],
+  "شیمی":[
+   {q:"نماد شیمیایی سدیم کدام است؟",a:["S","Na","N","Ne"],correct:1,why:"نماد شیمیایی سدیم Na است."},
+   {q:"عدد اتمی یک عنصر نشان‌دهندهٔ تعداد کدام ذره است؟",a:["نوترون‌ها","پروتون‌ها","مولکول‌ها","لایه‌ها"],correct:1,why:"عدد اتمی برابر تعداد پروتون‌های هسته است."},
+   {q:"کدام گزینه یک مخلوط همگن است؟",a:["آب‌نمک یکنواخت","شن و آب","روغن و آب","خاک و سنگ"],correct:0,why:"در آب‌نمک یکنواخت، اجزا به‌طور یکنواخت پخش شده‌اند."}
+  ],
+  "زیست‌شناسی":[
+   {q:"کدام ساختار اطلاعات وراثتی سلول را در خود نگه می‌دارد؟",a:["DNA","دیوارهٔ سلولی","واکوئل","سیتوپلاسم"],correct:0,why:"اطلاعات وراثتی در مولکول DNA ذخیره می‌شود."},
+   {q:"کدام دستگاه در جابه‌جایی گازهای تنفسی نقش اصلی دارد؟",a:["گوارش","تنفس","اسکلتی","عصبی"],correct:1,why:"دستگاه تنفس در دریافت اکسیژن و دفع کربن‌دی‌اکسید نقش دارد."},
+   {q:"کدام مورد نمونه‌ای از تولیدکننده در زنجیرهٔ غذایی است؟",a:["گیاه سبز","روباه","گنجشک","قارچ"],correct:0,why:"گیاهان سبز با فتوسنتز مواد آلی تولید می‌کنند."}
+  ],
+  "هندسه":[
+   {q:"مجموع زاویه‌های داخلی مثلث چند درجه است؟",a:["۹۰","۱۸۰","۲۷۰","۳۶۰"],correct:1,why:"مجموع زاویه‌های داخلی هر مثلث ۱۸۰ درجه است."},
+   {q:"قطرهای مربع چه ویژگی‌ای دارند؟",a:["نابرابرند","برابر و عمودمنصف یکدیگرند","موازی‌اند","همیشه بیرون شکل‌اند"],correct:1,why:"قطرهای مربع برابرند و یکدیگر را عموداً نصف می‌کنند."}
+  ],
+  "اقتصاد":[
+   {q:"هزینهٔ فرصت به چه معناست؟",a:["ارزش بهترین گزینه‌ای که از آن صرف‌نظر می‌کنیم","مجموع همه درآمدها","قیمت ثابت همه کالاها","مالیات پرداختی"],correct:0,why:"هزینهٔ فرصت ارزش بهترین انتخابِ کنارگذاشته‌شده است."},
+   {q:"وقتی قیمت یک کالا افزایش یابد و سایر شرایط ثابت باشد، معمولاً مقدار تقاضا چه تغییری می‌کند؟",a:["افزایش","کاهش","همیشه ثابت","صفر نمی‌شود"],correct:1,why:"طبق قانون تقاضا، با افزایش قیمت معمولاً مقدار تقاضا کاهش می‌یابد."}
+  ],
+  "جغرافیا":[
+   {q:"خطوطی که نقاط هم‌ارتفاع را روی نقشه به هم وصل می‌کنند چه نام دارند؟",a:["منحنی میزان","مدارها","نصف‌النهارها","مرزها"],correct:0,why:"منحنی میزان نقاط دارای ارتفاع برابر را به هم وصل می‌کند."},
+   {q:"کدام ابزار جهت‌یابی را نشان می‌دهد؟",a:["قطب‌نما","دماسنج","ترازو","زمان‌سنج"],correct:0,why:"قطب‌نما برای تشخیص جهت‌ها به کار می‌رود."}
+  ],
+  "تاریخ":[
+   {q:"کدام منبع برای بررسی رویدادهای گذشته اهمیت دارد؟",a:["اسناد و آثار تاریخی","حدس شخصی","شایعهٔ بی‌منبع","داستان ساختگی"],correct:0,why:"اسناد و آثار تاریخی از منابع بررسی گذشته‌اند."},
+   {q:"گاه‌شمار تاریخی چه کمکی می‌کند؟",a:["مرتب‌کردن رویدادها بر اساس زمان","تعیین آب‌وهوا","اندازه‌گیری فاصله","محاسبهٔ جرم"],correct:0,why:"گاه‌شمار ترتیب زمانی رویدادها را نشان می‌دهد."}
+  ],
+  "دین و زندگی":[
+   {q:"کدام رفتار نمونه‌ای از امانت‌داری است؟",a:["حفظ و بازگرداندن وسیلهٔ سپرده‌شده","استفادهٔ بدون اجازه","پنهان‌کردن حقیقت","بی‌توجهی به تعهد"],correct:0,why:"امانت‌داری یعنی حفظ امانت و بازگرداندن آن به صاحبش."},
+   {q:"تفکر و تدبر در آموزه‌های دینی چه فایده‌ای دارد؟",a:["فهم عمیق‌تر و انتخاب آگاهانه","حذف پرسشگری","بی‌توجهی به رفتار","تقلید بدون فهم"],correct:0,why:"تفکر به فهم بهتر و عمل آگاهانه کمک می‌کند."}
+  ],
+  "پیام‌های آسمان":[
+   {q:"کدام رفتار نشانهٔ مسئولیت‌پذیری است؟",a:["پذیرفتن وظیفه و انجام درست آن","سرزنش دیگران","رها کردن کار","نادیده گرفتن قول"],correct:0,why:"مسئولیت‌پذیری یعنی پذیرفتن و انجام وظیفه."},
+   {q:"در برخورد با دیگران کدام رفتار پسندیده‌تر است؟",a:["احترام و مهربانی","تمسخر","بی‌عدالتی","بدقولی"],correct:0,why:"احترام و مهربانی روابط سالم را تقویت می‌کند."}
+  ],
+  "هدیه‌های آسمان":[
+   {q:"کدام کار نمونه‌ای از مهربانی است؟",a:["کمک به فرد نیازمند","تمسخر دیگران","بی‌توجهی به دوست","شکستن قول"],correct:0,why:"کمک و توجه به دیگران نمونه‌ای از مهربانی است."},
+   {q:"شکرگزاری یعنی چه؟",a:["قدردانی از نعمت‌ها","نادیده گرفتن خوبی‌ها","اسراف کردن","گله‌کردن همیشگی"],correct:0,why:"شکرگزاری قدردانی از نعمت‌ها در گفتار و رفتار است."}
+  ],
+  "هویت اجتماعی":[
+   {q:"هویت اجتماعی فرد تا حدی در ارتباط با چه چیزی شکل می‌گیرد؟",a:["گروه‌ها و جامعه","فقط رنگ لباس","فقط آب‌وهوا","عدد شانس"],correct:0,why:"عضویت و تعامل در گروه‌ها و جامعه در شکل‌گیری هویت اجتماعی نقش دارد."}
+  ],
+  "جامعه‌شناسی":[
+   {q:"هنجار اجتماعی به چه معناست؟",a:["قاعدهٔ پذیرفته‌شدهٔ رفتار در جامعه","یک ابزار اندازه‌گیری","یک نوع ماده","یک عدد ریاضی"],correct:0,why:"هنجارها انتظارات و قواعد پذیرفته‌شدهٔ رفتار اجتماعی‌اند."}
+  ],
+  "منطق":[
+   {q:"در استدلال، نتیجه بر چه اساسی پذیرفته می‌شود؟",a:["مقدمات و رابطهٔ منطقی آن‌ها","سلیقهٔ شخصی به‌تنهایی","بلندی صدا","تکرار یک ادعا"],correct:0,why:"نتیجه باید از مقدمات و پیوند منطقی آن‌ها پشتیبانی شود."}
+  ],
+  "فلسفه":[
+   {q:"پرسش فلسفی معمولاً چه ویژگی‌ای دارد؟",a:["دربارهٔ مبانی و چرایی امور پرسش می‌کند","فقط یک محاسبهٔ عددی است","همیشه پاسخ آزمایشگاهی فوری دارد","فقط نام اشیا را می‌پرسد"],correct:0,why:"فلسفه به بررسی بنیادی مفاهیم و پرسش‌های کلی می‌پردازد."}
+  ],
+  "زمین‌شناسی":[
+   {q:"سنگ‌های آذرین چگونه تشکیل می‌شوند؟",a:["از سردشدن مواد مذاب","از فشرده‌شدن برف","از تبخیر آب دریا","از پوسیدن برگ‌ها"],correct:0,why:"سنگ‌های آذرین از سرد و جامدشدن ماگما یا گدازه پدید می‌آیند."}
+  ],
+  "آمار و احتمال":[
+   {q:"میانگین اعداد ۲، ۴ و ۶ کدام است؟",a:["۳","۴","۵","۶"],correct:1,why:"مجموع ۱۲ است و ۱۲ تقسیم بر ۳ برابر ۴ می‌شود."},
+   {q:"احتمال یک پیشامد ناممکن چقدر است؟",a:["۰","۱/۲","۱","۲"],correct:0,why:"احتمال پیشامد ناممکن صفر است."}
+  ],
+  "گسسته":[
+   {q:"در یک گراف، رأس‌ها معمولاً نشان‌دهندهٔ چه چیزی هستند؟",a:["اشیا یا نقاط مورد بررسی","فقط طول یال‌ها","واحد زمان","زاویه‌ها"],correct:0,why:"رأس‌ها نقاط یا اعضای مجموعه و یال‌ها ارتباط میان آن‌ها را نشان می‌دهند."}
+  ],
+  "حسابان":[
+   {q:"مشتق ثابت f(x)=۷ کدام است؟",a:["۷","۱","۰","x"],correct:2,why:"مشتق هر تابع ثابت برابر صفر است."}
+  ],
+  "روان‌شناسی":[
+   {q:"کدام گزینه به یادگیری پایدارتر کمک می‌کند؟",a:["تمرین بازیابی و مرور فاصله‌دار","مطالعهٔ فشردهٔ بدون استراحت","حذف بازخورد","فقط نگاه‌کردن منفعلانه"],correct:0,why:"بازیابی فعال و مرور فاصله‌دار به تثبیت یادگیری کمک می‌کنند."}
+  ],
+  "علوم و فنون ادبی":[
+   {q:"آرایهٔ تشبیه بر پایهٔ چه چیزی شکل می‌گیرد؟",a:["مانندکردن چیزی به چیز دیگر","تکرار یک واژه بدون معنا","حذف فعل","جابه‌جایی نشانه‌ها"],correct:0,why:"در تشبیه، میان دو چیز بر پایهٔ ویژگی مشترک شباهت برقرار می‌شود."}
+  ],
+  "کار و فناوری":[
+   {q:"کدام گزینه بخشی از فرایند حل مسئله است؟",a:["شناخت مسئله و بررسی راه‌حل‌ها","نادیده گرفتن نیاز","انتخاب بدون بررسی","حذف آزمایش"],correct:0,why:"شناخت مسئله و مقایسهٔ راه‌حل‌ها به انتخاب بهتر کمک می‌کند."}
+  ],
+  "تفکر و سبک زندگی":[
+   {q:"کدام مهارت به حل اختلاف کمک می‌کند؟",a:["گوش‌دادن فعال و گفت‌وگوی محترمانه","قطع‌کردن صحبت دیگران","قضاوت عجولانه","نادیده‌گرفتن مسئله"],correct:0,why:"گوش‌دادن و گفت‌وگوی محترمانه به درک دیدگاه‌ها کمک می‌کند."}
+  ],
+  "هنر":[
+   {q:"در ترکیب‌بندی یک اثر تصویری، کدام عامل اهمیت دارد؟",a:["نحوهٔ چیدمان عناصر بصری","فقط اندازهٔ کاغذ","سرعت نوشتن","تعداد صفحات کتاب"],correct:0,why:"ترکیب‌بندی به سازمان‌دهی عناصر بصری در اثر مربوط است."}
+  ],
+  "آمادگی دفاعی":[
+   {q:"در شرایط اضطراری، کدام اقدام عمومی مناسب‌تر است؟",a:["حفظ آرامش و پیروی از راهنمایی مسئولان","انتشار شایعه","ایجاد ازدحام","نادیده‌گرفتن هشدار رسمی"],correct:0,why:"آرامش و پیروی از دستورالعمل‌های مسئولان ایمنی را افزایش می‌دهد."}
+  ],
+  "سلامت و بهداشت":[
+   {q:"کدام عادت به حفظ سلامت عمومی کمک می‌کند؟",a:["شستن دست‌ها در زمان مناسب","استفادهٔ مشترک از وسایل شخصی بهداشتی","نادیده‌گرفتن خواب","حذف فعالیت بدنی روزمره"],correct:0,why:"شستن درست دست‌ها به کاهش انتقال بسیاری از عوامل بیماری‌زا کمک می‌کند."}
+  ],
+  "مدیریت خانواده و سبک زندگی":[
+   {q:"کدام مهارت به مدیریت بهتر زمان کمک می‌کند؟",a:["اولویت‌بندی کارها","به تعویق انداختن همه کارها","نداشتن برنامه","انجام هم‌زمان همه کارها بدون نظم"],correct:0,why:"اولویت‌بندی کمک می‌کند کارهای مهم‌تر به‌موقع انجام شوند."}
+  ]
+ };
+ const base=(banks[subject]||[]).map(q=>({...q}));
+ const extra=(extraBanks[subject]||[]).map(q=>({...q}));
+ // بانک پایه و بانک تکمیلی با هم ترکیب می‌شوند؛ پرسش‌های تکراری حذف می‌شوند.
+ const seen=new Set();
+ let questions=[...base,...extra].filter(q=>{if(seen.has(q.q))return false;seen.add(q.q);return true;});
+ // برای درس‌هایی که هنوز بانک اختصاصی ندارند، پرسش عمومیِ ساختگی نمایش نمی‌دهیم.
+ return {level,questions};
+}
+function shuffleArray(items){
+ const result=[...items];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+
+function startQuiz(id){
+ const c=db.courses.find(x=>x.id===id);if(!c)return;
+ const bank=quizBank(c.subject,c.gradeId);
+ if(!bank.questions.length){alert("برای این درس هنوز بانک سؤال اختصاصی ثبت نشده است. برای افزودن سؤال‌های دقیق، محتوای کتاب این درس لازم است.");return;}
+ // ترتیب پرسش‌ها و گزینه‌ها در هر بار اجرا جداگانه تصادفی می‌شود.
+ // پاسخ صحیح نیز همراه گزینه‌ها جابه‌جا می‌شود تا تصحیح دقیق بماند.
+ let questions=shuffleArray(bank.questions)
+  .slice(0,Math.min(10,bank.questions.length))
+  .map(q=>{
+   const options=shuffleArray(q.a.map((text,oldIndex)=>({text,oldIndex})));
+   return {...q,a:options.map(x=>x.text),correct:options.findIndex(x=>x.oldIndex===q.correct)};
+  });
+ let index=0,score=0,answers=[];
+ function render(){
+  const q=questions[index];
+  setPage(`<div class="container section"><div class="panel">
+   <div class="section-title"><span class="tag">${esc(c.grade)} | ${esc(bank.level)}</span><span class="muted">پرسش ${index+1} از ${questions.length}</span></div>
+   <div class="progress-track"><div class="progress-fill" style="width:${Math.round(index/questions.length*100)}%"></div></div>
+   <h2>${esc(c.subject)} | آزمون دوره</h2><h3>${esc(q.q)}</h3>
+   <div id="quizChoices">${q.a.map((a,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String(i+1)} ـ ${esc(a)}</button>`).join("")}</div>
+   <div id="quizFeedback"></div>
+  </div><button class="btn light" onclick="openCourse(${c.id})">خروج از آزمون</button></div>`);
+ }
+ window.answerQuiz=function(answer){
+  if(document.getElementById('quizFeedback').dataset.answered)return;
+  const q=questions[index],correct=answer===q.correct;if(correct)score++;
+  answers.push({question:q.q,selected:q.a[answer],correctAnswer:q.a[q.correct],correct,why:q.why});
+  document.getElementById('quizFeedback').dataset.answered='1';
+  document.querySelectorAll('.quiz-option').forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor='#35a66a';if(i===answer&&!correct)b.style.borderColor='#d94d64';});
+  document.getElementById('quizFeedback').innerHTML=`<div class="quiz-feedback ${correct?'good':'bad'}"><b>${correct?'آفرین، پاسخ درست است.':'این پاسخ درست نیست.'}</b><br>${esc(q.why)}</div><button class="btn" onclick="nextQuizQuestion()">${index===questions.length-1?'دیدن نتیجه':'پرسش بعدی'}</button>`;
+ };
+ window.nextQuizQuestion=function(){index++;if(index<questions.length){render();return;}finish();};
+ function finish(){
+  const percent=Math.round(score/questions.length*100),u=getStudent();
+  if(u){if(!u.quizResults)u.quizResults=[];u.quizResults.push({courseId:c.id,courseTitle:c.title,grade:c.grade,score,total:questions.length,percent,date:new Date().toISOString()});db.currentUser=u;save();}
+  setPage(`<div class="container section"><div class="panel" style="text-align:center"><div style="font-size:55px">🏆</div><h2>آزمون به پایان رسید</h2><h3>نتیجه: ${score} از ${questions.length} (${percent}٪)</h3><p class="muted">پایه: ${esc(c.grade)} | درس: ${esc(c.subject)}</p>
+  <div style="text-align:right">${answers.map((a,i)=>`<div class="lesson"><b>${i+1}. ${esc(a.question)}</b><p>${a.correct?'✓ پاسخ درست':'✗ پاسخ انتخابی: '+esc(a.selected)}</p><p class="muted">پاسخ صحیح: ${esc(a.correctAnswer)}</p><p class="muted">${esc(a.why)}</p></div>`).join("")}</div>
+  <p class="muted">این پرسش‌ها نمونه تمرینی هستند و جایگزین محتوای رسمی کتاب یا آزمون مدرسه نیستند.</p><button class="btn" onclick="startQuiz(${c.id})">تلاش دوباره</button> <button class="btn light" onclick="openCourse(${c.id})">بازگشت به دوره</button></div></div>`);
+ }
+ render();
+}
+
+home();
+</script>
+</body>
+</html>
